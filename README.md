@@ -50,6 +50,7 @@ cad/                      параметрична модель (Python, CadQuer
   run_tests.py            повний набір перевірок (PASS / WARN / FAIL) → reports/test_results.json, docs/15
   build_all.py            експорт усього пакета  ·  make_drawings.py  креслення  ·  make_reports.py  протокол
   cost.py                 калькулятор собівартості  ·  render/  рендер-конвеєр (three.js + Chromium)
+exports/cad/               **CAD-пакет (ZIP): STEP виробу (збірка + деталі) і оснащення, креслення A3, параметричне джерело**
 exports/step|stl|3mf|glb  деталі виробу + збірка (STEP зі збіркою, назвами, кольорами)
 tooling/step|stl|3mf      оснащення T01–T10 (T02, T09 — розбірні каркаси з 2 половин), T13, T14, T17 (STL/3MF уже орієнтовані для друку)
 tooling/print/            столи для слайсера 256 × 256 (Bambu / Orca): P1–P5 — FDM PETG, R1–R2 — смола, README
@@ -93,6 +94,7 @@ cd cad
 /opt/cadenv/bin/python render_prep.py      # GLB для рендерів (оснащення, розрізи, стіки)
 /opt/cadenv/bin/python make_viewer_glb.py  # модель для веб-переглядача viewer/ (і для анімації виготовлення)
 /opt/cadenv/bin/python make_tooling_plates.py  # столи для слайсера: tooling/print/*.3mf
+/opt/cadenv/bin/python make_cad_package.py     # CAD-пакет: exports/cad/STICKBOX_01_v3.7.1_CAD.zip
 /opt/cadenv/bin/python -m stickbox.capacity_sim ../reports/capacity_sim.json   # симуляція (~12 хв)
 cd render && npm i three@0.160.0 && node render.js glb/shots.json ../../renders && node svg2pdf.js ../../drawings ../../drawings/STICKBOX_01_Monolith_drawings_A3.pdf
 cd .. && /opt/cadenv/bin/python run_tests.py   # віртуальне лиття + усі перевірки (~10 хв), код 1 при FAIL
