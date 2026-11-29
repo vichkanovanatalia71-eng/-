@@ -1,0 +1,242 @@
+{
+ "T02a": {
+  "file": "T02a_body_frame_front.stl",
+  "triangles": 7650,
+  "watertight": true,
+  "volume_ml": 239.6,
+  "bbox": [
+   184.2,
+   74.6,
+   110.7
+  ],
+  "size_mb": 0.38
+ },
+ "T02b": {
+  "file": "T02b_body_frame_back.stl",
+  "triangles": 7644,
+  "watertight": true,
+  "volume_ml": 237.9,
+  "bbox": [
+   184.2,
+   73.1,
+   110.7
+  ],
+  "size_mb": 0.38
+ },
+ "T03": {
+  "file": "T03_body_base_plate.stl",
+  "triangles": 5300,
+  "watertight": true,
+  "volume_ml": 172.2,
+  "bbox": [
+   188.2,
+   158.2,
+   14.0
+  ],
+  "size_mb": 0.27
+ },
+ "T04": {
+  "file": "T04_finger_stiffener.stl",
+  "triangles": 4080,
+  "watertight": true,
+  "volume_ml": 16.5,
+  "bbox": [
+   18.0,
+   48.0,
+   86.2
+  ],
+  "size_mb": 0.2
+ },
+ "T17": {
+  "file": "T17_stiffener_holder.stl",
+  "triangles": 2068,
+  "watertight": true,
+  "volume_ml": 12.6,
+  "bbox": [
+   51.4,
+   122.8,
+   12.0
+  ],
+  "size_mb": 0.1
+ },
+ "T05": {
+  "file": "T05_core_spine_bridge.stl",
+  "triangles": 17932,
+  "watertight": true,
+  "volume_ml": 413.2,
+  "bbox": [
+   166.1,
+   136.0,
+   85.7
+  ],
+  "size_mb": 0.9
+ },
+ "T09a": {
+  "file": "T09a_lid_frame_front.stl",
+  "triangles": 3870,
+  "watertight": true,
+  "volume_ml": 63.0,
+  "bbox": [
+   170.4,
+   69.8,
+   26.5
+  ],
+  "size_mb": 0.19
+ },
+ "T09b": {
+  "file": "T09b_lid_frame_back.stl",
+  "triangles": 3868,
+  "watertight": true,
+  "volume_ml": 62.5,
+  "bbox": [
+   170.4,
+   68.3,
+   26.5
+  ],
+  "size_mb": 0.19
+ },
+ "T10": {
+  "file": "T10_lid_base_plate.stl",
+  "triangles": 4732,
+  "watertight": true,
+  "volume_ml": 126.2,
+  "bbox": [
+   174.4,
+   148.7,
+   13.0
+  ],
+  "size_mb": 0.24
+ },
+ "T01": {
+  "file": "T01_body_master.stl",
+  "triangles": 77928,
+  "watertight": true,
+  "volume_ml": 974.5,
+  "bbox": [
+   120.2,
+   90.2,
+   95.7
+  ],
+  "size_mb": 3.9
+ },
+ "T06": {
+  "file": "T06_core_mold.stl",
+  "triangles": 18886,
+  "watertight": true,
+  "volume_ml": 687.8,
+  "bbox": [
+   139.2,
+   101.2,
+   102.7
+  ],
+  "size_mb": 0.94
+ },
+ "T08": {
+  "file": "T08_lid_master.stl",
+  "triangles": 57828,
+  "watertight": true,
+  "volume_ml": 57.7,
+  "bbox": [
+   108.4,
+   82.7,
+   14.5
+  ],
+  "size_mb": 2.89
+ },
+ "T13": {
+  "file": "T13_gauge_hole_go_7p90.stl",
+  "triangles": 9068,
+  "watertight": true,
+  "volume_ml": 2.9,
+  "bbox": [
+   12.0,
+   12.0,
+   34.0
+  ],
+  "size_mb": 0.45
+ },
+ "T14": {
+  "file": "T14_gauge_stick_heets.stl",
+  "triangles": 16628,
+  "watertight": true,
+  "volume_ml": 1.9,
+  "bbox": [
+   7.4,
+   7.4,
+   45.0
+  ],
+  "size_mb": 0.83
+ },
+ "T15": {
+  "file": "T15_ref_outer_silicone_mold_body.stl",
+  "triangles": 42040,
+  "watertight": true,
+  "volume_ml": 921.0,
+  "bbox": [
+   150.2,
+   120.2,
+   110.7
+  ],
+  "size_mb": 2.1
+ },
+ "T07": {
+  "file": "T07_ref_cast_part_core_silicone.stl",
+  "triangles": 27982,
+  "watertight": true,
+  "volume_ml": 323.8,
+  "bbox": [
+   113.3,
+   86.9,
+   93.7
+  ],
+  "size_mb": 1.4
+ },
+ "T16": {
+  "file": "T16_ref_silicone_mold_lid.stl",
+  "triangles": 24868,
+  "watertight": true,
+  "volume_ml": 326.6,
+  "bbox": [
+   136.4,
+   110.7,
+   26.5
+  ],
+  "size_mb": 1.24
+ },
+ "B01": {
+  "file": "B01_base_board_plywood_12mm.stl",
+  "triangles": 2044,
+  "watertight": true,
+  "volume_ml": 506.5,
+  "bbox": [
+   230.0,
+   184.0,
+   12.0
+  ],
+  "size_mb": 0.1
+ },
+ "01": {
+  "file": "01_body_concrete.stl",
+  "triangles": 96442,
+  "watertight": true,
+  "volume_ml": 330.2,
+  "bbox": [
+   120.0,
+   90.0,
+   95.0
+  ],
+  "size_mb": 4.82
+ },
+ "02": {
+  "file": "02_lid_concrete.stl",
+  "triangles": 69524,
+  "watertight": true,
+  "volume_ml": 53.3,
+  "bbox": [
+   108.2,
+   82.5,
+   14.0
+  ],
+  "size_mb": 3.48
+ }
+}
