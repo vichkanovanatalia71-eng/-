@@ -59,6 +59,7 @@ tooling/print/            столи для слайсера 256 × 256 (Bambu /
 drawings/                 7 аркушів A3 (SVG) + зведений PDF (аркуш 07 — артворк логотипа, схема фарбування)
 renders/                  фотореалістичні рендери, розрізи, оснащення, варіанти CMF
 renders/video/            анімація виготовлення (MP4, 1280 × 720) — запис сторінки viewer/process.html
+web3d/                    3D для сайту: stickbox_web.glb (деталі + анімація story для скролу), story.json, демо index.html, README для розробників, архів
 reports/                  analysis.json, casting_verification.json, test_results.json, geometry_protocol.md, capacity_sim*.json, independent_audit.md
 docs/                     документація (нижче)
 ```
@@ -97,6 +98,7 @@ cd cad
 /opt/cadenv/bin/python make_viewer_glb.py  # модель для веб-переглядача viewer/ (і для анімації виготовлення)
 /opt/cadenv/bin/python make_tooling_plates.py  # столи для слайсера: tooling/print/*.3mf
 /opt/cadenv/bin/python make_tooling_stl_pack.py  # усі STL оснащення + знімки → tooling/print/STICKBOX_01_v3.8_tooling_STL_all.zip
+/opt/cadenv/bin/python make_web_3d.py && /opt/cadenv/bin/python make_web_3d_pack.py  # 3D для сайту → web3d/
 /opt/cadenv/bin/python make_cad_package.py     # CAD-пакет: exports/cad/STICKBOX_01_v3.8_CAD.zip
 /opt/cadenv/bin/python -m stickbox.capacity_sim ../reports/capacity_sim.json   # симуляція (~12 хв)
 cd render && npm i three@0.160.0 && node render.js glb/shots.json ../../renders && node svg2pdf.js ../../drawings ../../drawings/STICKBOX_01_Monolith_drawings_A3.pdf

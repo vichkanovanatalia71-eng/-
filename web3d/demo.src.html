@@ -1,0 +1,326 @@
+<title>STICKBOX 01 у 3D</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Лейаут: 3D-сцена закріплена на весь екран, розділи історії прокручуються ліворуч; висота розділу ∝ його тривалості в анімації */
+:root {
+  --bg: #ece7df;        /* світлий «бетон» */
+  --ink: #2f3130;       /* графіт */
+  --muted: #6d6a64;
+  --line: #d4cbbf;
+  --accent: #178f99;    /* Brand Tiffany, затемнений для тексту на світлому */
+  --card: rgba(236, 231, 223, 0.86);
+  --halo: rgba(255, 255, 255, 0.55);
+  --f-display: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --f-text: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-data: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1d1f1e; --ink: #ebe6de; --muted: #a29e96; --line: #3a3d3c; --accent: #3cc6d1;
+    --card: rgba(29, 31, 30, 0.82); --halo: rgba(60, 198, 209, 0.10); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1d1f1e; --ink: #ebe6de; --muted: #a29e96; --line: #3a3d3c; --accent: #3cc6d1;
+  --card: rgba(29, 31, 30, 0.82); --halo: rgba(60, 198, 209, 0.10); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--f-text); font-size: 16px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.stage { position: fixed; inset: 0; z-index: 0; background: radial-gradient(60% 55% at 64% 48%, var(--halo), transparent 70%); }
+.stage canvas { width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }   /* горизонтальний жест — обертання, вертикальний — скрол */
+.stage .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.loader {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: var(--f-data); font-size: 13px;
+  color: var(--muted); letter-spacing: 0.04em;
+}
+.story { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; pointer-events: none; }   /* жести проходять до сцени */
+.story .card, .tail .card { pointer-events: auto; }
+.chapter { position: relative; }
+.card {
+  position: sticky; top: 18vh; width: min(420px, 100%); padding: 22px 24px; background: var(--card);
+  border: 1px solid var(--line); border-radius: 6px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  display: grid; gap: 10px;
+}
+.eyebrow { font-family: var(--f-data); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.card h2 { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: clamp(24px, 3.2vw, 34px); line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance; }
+.chapter:first-child .card h2 { font-size: clamp(30px, 4.4vw, 48px); }
+.card p { margin: 0; color: var(--ink); max-width: 60ch; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 0; padding: 0; list-style: none; }
+.facts li {
+  font-family: var(--f-data); font-size: 12.5px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 3px;
+  color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.hint { font-family: var(--f-data); font-size: 12px; color: var(--muted); }
+.rail {
+  position: fixed; z-index: 2; right: max(16px, env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%);
+  display: grid; gap: 4px; list-style: none; margin: 0; padding: 0;
+}
+.rail button {
+  display: grid; grid-template-columns: 1fr 22px; align-items: center; gap: 10px; width: 100%; border: 0; background: none;
+  font: 500 12.5px var(--f-text); color: var(--muted); cursor: pointer; padding: 4px 0; text-align: right;
+}
+.rail button::after { content: ""; width: 22px; height: 2px; background: var(--line); border-radius: 1px; transition: background .2s, width .2s; }
+.rail button { color: transparent; }                                     /* підпис — лише в активного розділу й під курсором */
+.rail button[aria-current="step"], .rail button:hover, .rail button:focus-visible { color: var(--ink); }
+.rail button[aria-current="step"]::after { background: var(--accent); }
+.rail button:focus-visible, .card a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.progress { position: fixed; z-index: 3; left: 0; right: 0; top: 0; height: 3px; background: transparent; }
+.progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+.tail { position: relative; z-index: 1; padding-block: 18vh 12vh; display: grid; justify-items: start; gap: 8px; max-width: 1240px; margin: 0 auto; }
+.tail .card { position: static; }
+.caption { display: none; }
+@media (max-width: 760px) {
+  .stage { inset: 0 0 auto 0; height: 58svh; background: radial-gradient(70% 60% at 50% 50%, var(--halo), transparent 70%); }
+  .story { padding-top: 58svh; }
+  .story .card { display: none; }               /* на телефоні текст — у фіксованій панелі під сценою */
+  .caption {
+    display: grid; align-content: start; gap: 8px; position: fixed; z-index: 2; left: 0; right: 0; top: 58svh; bottom: 0;
+    padding: 14px max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    background: var(--bg); border-top: 1px solid var(--line); overflow: auto;
+  }
+  .caption h2 { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: 24px; line-height: 1.15; text-wrap: balance; }
+  .caption p { margin: 0; }
+  .rail { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .rail button::after { transition: none; } }
+</style>
+
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+<div class="stage" id="stage">
+  <canvas id="c" aria-label="3D-модель STICKBOX 01: обертається, розбирається і збирається під час прокручування"></canvas>
+  <div class="loader" id="loader">Завантаження 3D…</div>
+</div>
+<ol class="rail" id="rail" aria-label="Розділи"></ol>
+<aside class="caption" id="caption" aria-live="polite"></aside>
+<main class="story" id="story"></main>
+<section class="tail">
+  <div class="card">
+    <div class="eyebrow">Для розробників</div>
+    <p>Модель — <b>stickbox_web.glb</b> (glTF 2.0, метри, Y угору): кожна деталь — окремий іменований вузол, анімація
+      <b>story</b> на 22 с і камера <b>story_camera</b> в одному файлі. Розділи, час і ефекти — у <b>story.json</b>, підключення —
+      у README.</p>
+    <p class="hint">Прокрутіть угору, щоб переглянути ще раз.</p>
+  </div>
+</section>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const SOURCES = ['stickbox_web.glb', 'stickbox_web.glb.b64.txt'];   // бінарний файл, або base64 (для хостингів без .glb)
+const VH_PER_SECOND = 42;                                          // довжина скролу на секунду анімації
+const $ = (s) => document.querySelector(s);
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+async function loadModelBytes() {
+  for (const url of SOURCES) {
+    try {
+      const r = await fetch(url);
+      if (!r.ok) continue;
+      if (url.endsWith('.b64.txt')) {
+        const s = atob((await r.text()).trim()); const u = new Uint8Array(s.length);
+        for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+        return u.buffer;
+      }
+      const buf = await r.arrayBuffer(); const m = new Uint8Array(buf, 0, 4);
+      if (m[0] === 0x67 && m[1] === 0x6c && m[2] === 0x54 && m[3] === 0x46) return buf;   // «glTF»
+    } catch (e) { /* наступне джерело */ }
+  }
+  throw new Error('Модель не знайдено: покладіть stickbox_web.glb поруч зі сторінкою');
+}
+
+// ---------- розділи історії з story.json
+const story = await (await fetch('story.json')).json();
+const DUR = story.animation.duration_s;
+const chapters = story.chapters;
+const host = $('#story'), rail = $('#rail');
+chapters.forEach((c, i) => {
+  const sec = document.createElement('section');
+  sec.className = 'chapter'; sec.id = 'ch-' + c.id;
+  sec.style.height = ((c.t[1] - c.t[0]) * VH_PER_SECOND) + 'vh';
+  const facts = (c.facts || []).map((f) => `<li>${f}</li>`).join('');
+  sec.innerHTML = `<div class="card"><div class="eyebrow">${String(i + 1).padStart(2, '0')} / ${String(chapters.length).padStart(2, '0')}</div>
+    <h2>${c.title}</h2><p>${c.text}</p>${facts ? `<ul class="facts">${facts}</ul>` : ''}${i === 0 ? '<div class="hint">Прокручуйте — виріб обертається, розбирається і збирається. Потягніть убік, щоб повернути його самостійно.</div>' : ''}</div>`;
+  host.appendChild(sec);
+  const li = document.createElement('li');
+  li.innerHTML = `<button type="button" id="rail-${c.id}">${c.title}</button>`;
+  li.firstChild.addEventListener('click', () => scrollToTime(c.t[0] + 0.02));
+  rail.appendChild(li);
+});
+host.lastElementChild.style.height = ((chapters.at(-1).t[1] - chapters.at(-1).t[0]) * VH_PER_SECOND + 100) + 'vh';
+
+function scrollRange() {                                // від верху першого розділу до низу останнього
+  const a = host.firstElementChild.getBoundingClientRect(), b = host.lastElementChild.getBoundingClientRect();
+  return { top: a.top + scrollY, len: Math.max(1, b.bottom - a.top - innerHeight) };
+}
+function scrollToTime(t) {
+  const { top, len } = scrollRange();
+  scrollTo({ top: top + (t / DUR) * len, behavior: reduce ? 'auto' : 'smooth' });
+}
+function targetTime() {
+  const { top, len } = scrollRange();
+  return clamp((scrollY - top) / len, 0, 1) * DUR;
+}
+
+// ---------- сцена
+const canvas = $('#c');
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+} catch (e) {
+  $('#loader').hidden = true;
+  $('#stage').insertAdjacentHTML('beforeend', '<img class="poster" src="poster.jpg" alt="STICKBOX 01 Monolith">');
+  throw e;
+}
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+const key = new THREE.DirectionalLight(0xfff4e6, 1.6); key.position.set(-0.6, 1.2, 0.9); scene.add(key);
+const rim = new THREE.DirectionalLight(0xdfeeff, 0.6); rim.position.set(0.8, 0.5, -0.9); scene.add(rim);
+
+const gltf = await new Promise((res, rej) => loadModelBytes().then((buf) => new GLTFLoader().parse(buf, '', res, rej)).catch(rej))
+  .catch((e) => { $('#loader').textContent = e.message; throw e; });
+$('#loader').hidden = true;
+const model = gltf.scene;
+scene.add(model);
+const cam = gltf.cameras[0];                       // story_camera — анімована в кліпі story
+const BASE_FOV = cam.fov;
+const mixer = new THREE.AnimationMixer(model);
+const action = mixer.clipAction(THREE.AnimationClip.findByName(gltf.animations, 'story'));
+action.play();                                     // час задає скрол: mixer.setTime(t), t < тривалості кліпу
+
+// бетон «Sand Speckle»: вкраплення в шейдері (у glTF — рівний колір; цей ефект необов'язковий)
+function speckle(m) {
+  m.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position * 1000.0;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vObj;
+float h31(vec3 p){ p = fract(p*0.1031); p += dot(p, p.yzx+33.33); return fract((p.x+p.y)*p.z); }
+vec3 h33(vec3 p){ p = vec3(dot(p,vec3(127.1,311.7,74.7)), dot(p,vec3(269.5,183.3,246.1)), dot(p,vec3(113.5,271.9,124.6))); return fract(sin(p)*43758.5453); }
+vec2 speck(vec3 p, float s){ vec3 q=p/s, i=floor(q); float b=9.0, id=0.0;
+  for(int x=-1;x<=1;x++) for(int y=-1;y<=1;y++) for(int z=-1;z<=1;z++){ vec3 c=i+vec3(x,y,z); float d=length(q-(c+h33(c))); if(d<b){b=d; id=h31(c+17.0);} }
+  return vec2(b,id); }`).replace('#include <color_fragment>', `#include <color_fragment>
+  { vec2 s1 = speck(vObj, 0.55); float r1 = 0.12 + 0.10*fract(s1.y*7.3);
+    if (s1.x < r1 && s1.y < 0.42) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.30,0.25,0.21), 0.85);
+    else if (s1.x < r1*0.8 && s1.y > 0.88) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.98,0.97,0.94), 0.8); }`);
+  };
+  m.needsUpdate = true;
+}
+const byName = (n) => model.getObjectByName(n);
+const matsOf = (names) => [...new Set(names.flatMap((n) => { const o = byName(n); const out = [];
+  o?.traverse((x) => { if (x.isMesh && !x.name.startsWith('stick')) out.push(x.material); }); return out; }))];
+matsOf(['body', 'lid']).forEach(speckle);            // concrete_sand і concrete_sand_lid
+
+// ефекти зі story.json: «рентген» корпусу і світіння NFC
+const ramp = (t, r) => t <= r[0] || t >= r[3] ? 0 : t < r[1] ? (t - r[0]) / (r[1] - r[0]) : t <= r[2] ? 1 : (r[3] - t) / (r[3] - r[2]);
+const level = (fx, t) => Math.max(0, ...fx.ramps.map((r) => ramp(t, r)));
+const fxX = story.effects.find((e) => e.type === 'xray'), fxG = story.effects.find((e) => e.type === 'glow');
+const xrayMats = matsOf(fxX.nodes);
+const tagMat = byName('nfc_tag').material;
+const glowColor = new THREE.Color(fxG.color);
+const rings = [0, 1].map(() => {
+  const m = new THREE.Mesh(new THREE.RingGeometry(0.0075, 0.0088, 64), new THREE.MeshBasicMaterial({ color: glowColor, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+  m.rotation.x = -Math.PI / 2; m.visible = false; byName('STICKBOX_01').add(m); return m;
+});
+const [nx, ny, nz] = story.nfc_symbol_pos_m;
+rings.forEach((r) => r.position.set(nx, ny + 0.0012, nz));
+
+function applyEffects(t, clock) {
+  const x = level(fxX, t);
+  for (const m of xrayMats) {
+    const on = x > 0.001;
+    if (m.transparent !== on) { m.transparent = on; m.needsUpdate = true; }
+    m.opacity = 1 - (1 - fxX.opacity) * x; m.depthWrite = x < 0.5;
+  }
+  const g = level(fxG, t);
+  tagMat.emissive.copy(glowColor).multiplyScalar(g * (0.55 + 0.45 * Math.sin(clock * 6)));
+  rings.forEach((r, i) => {
+    const ph = (clock * 0.7 + i * 0.5) % 1;
+    r.visible = g > 0.01; r.scale.setScalar(1 + ph * 3); r.material.opacity = g * (1 - ph);
+  });
+  return g > 0.01;
+}
+
+// ---------- кадр
+let tShow = targetTime(), lastT = -1, dirty = true, lastMs = 0;
+function resize() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  renderer.setSize(w, h, false);
+  cam.aspect = w / h;
+  const minHalf = Math.atan(Math.tan(THREE.MathUtils.degToRad(BASE_FOV / 2)) / cam.aspect);
+  cam.fov = cam.aspect < 1 ? THREE.MathUtils.radToDeg(2 * minHalf) : BASE_FOV;   // портрет: горизонтальний кут не вужчий за 30°
+  if (w > 760) cam.setViewOffset(w, h, -w * 0.12, 0, w, h); else cam.clearViewOffset();   // виріб праворуч від тексту
+  cam.updateProjectionMatrix(); dirty = true;
+}
+addEventListener('resize', resize); resize();
+
+let activeIdx = -1;
+function setActive(t) {
+  $('#bar').style.width = (100 * t / DUR) + '%';
+  let i = chapters.findIndex((c) => t < c.t[1] - 1e-3);
+  if (i < 0) i = chapters.length - 1;
+  chapters.forEach((c, k) => {
+    const b = $('#rail-' + c.id);
+    if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+  });
+  if (i !== activeIdx) {
+    activeIdx = i;
+    const c = chapters[i], facts = (c.facts || []).map((f) => `<li>${f}</li>`).join('');
+    $('#caption').innerHTML = `<div class="eyebrow">${String(i + 1).padStart(2, '0')} / ${String(chapters.length).padStart(2, '0')}</div>
+      <h2>${c.title}</h2><p>${c.text}</p>${facts ? `<ul class="facts">${facts}</ul>` : ''}`;
+  }
+}
+
+// обертання перетягуванням: додатковий поворот навколо вертикалі після кадру анімації; після відпускання — плавно назад
+const rootObj = byName('STICKBOX_01'), qUser = new THREE.Quaternion(), AXIS_Y = new THREE.Vector3(0, 1, 0);
+let userYaw = 0, dragging = false, lastX = 0;
+canvas.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'grabbing'; });
+canvas.addEventListener('pointermove', (e) => { if (!dragging) return; userYaw += (e.clientX - lastX) * 0.012; lastX = e.clientX; dirty = true; });
+const endDrag = () => { dragging = false; canvas.style.cursor = ''; };
+canvas.addEventListener('pointerup', endDrag); canvas.addEventListener('pointercancel', endDrag);
+
+function render(t, clock) {
+  mixer.setTime(Math.min(t, DUR - 1e-4));
+  if (userYaw) rootObj.quaternion.multiply(qUser.setFromAxisAngle(AXIS_Y, userYaw));
+  const anim = applyEffects(t, clock);
+  renderer.render(scene, cam);
+  return anim;
+}
+let manual = false;
+window.renderAt = (t, clock = 0) => { manual = true; tShow = t; render(t, clock); setActive(t); };   // превʼю й тести: скрол більше не керує
+window.__ready = true;
+
+function loop(ms) {
+  if (manual) return;
+  const target = targetTime();
+  const dt = lastMs ? Math.min(0.1, (ms - lastMs) / 1000) : 0.016; lastMs = ms;
+  tShow = reduce ? target : tShow + (target - tShow) * (1 - Math.exp(-dt / 0.12));   // τ = 0.12 с
+  if (!dragging && userYaw) { userYaw *= Math.exp(-dt / 1.2); if (Math.abs(userYaw) < 1e-3) userYaw = 0; dirty = true; }
+  if (Math.abs(target - tShow) < 1e-4) tShow = target;
+  const moving = Math.abs(tShow - lastT) > 1e-5;
+  if (moving || dirty || level(fxG, tShow) > 0) {
+    render(tShow, ms / 1000); setActive(tShow); lastT = tShow; dirty = false;
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>

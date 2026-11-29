@@ -1,0 +1,268 @@
+{
+ "model": "stickbox_web.glb",
+ "revision": "v3.8",
+ "units": "метри",
+ "up": "+Y",
+ "front": "+Z",
+ "animation": {
+  "name": "story",
+  "duration_s": 22.0,
+  "interpolation": "CUBICSPLINE (нульові дотичні — плавно)"
+ },
+ "camera": {
+  "node": "story_camera",
+  "yfov_deg": 30,
+  "note": "анімована в кліпі story; на вузьких екранах збільшити fov (див. index.html)"
+ },
+ "scroll": "прогрес скролу 0…1 → час анімації 0…duration_s (mixer.setTime)",
+ "chapters": [
+  {
+   "id": "hero",
+   "t": [
+    0.0,
+    2.0
+   ],
+   "title": "STICKBOX 01 Monolith",
+   "text": "Контейнер для використаних стіків TEREA і HEETS з тримачем для IQOS ILUMA ONE. Монолітний виріб із декоративного бетону.",
+   "facts": [
+    "120 × 90 × 95 мм",
+    "декоративний бетон",
+    "≈0.77 кг"
+   ]
+  },
+  {
+   "id": "drop",
+   "t": [
+    2.0,
+    5.0
+   ],
+   "title": "Стік — в отвір",
+   "text": "Використаний стік опускається в отвір Ø8 мм на верхній грані й падає в резервуар.",
+   "facts": [
+    "отвір Ø8 мм",
+    "стік Ø7.2 × 45 мм"
+   ]
+  },
+  {
+   "id": "reservoir",
+   "t": [
+    5.0,
+    8.0
+   ],
+   "title": "Г-подібний резервуар",
+   "text": "Усередині — резервуар ≈512 мл. За комп'ютерною симуляцією вміщує близько 74–80 стіків.",
+   "facts": [
+    "≈512 мл",
+    "≈74–80 стіків"
+   ]
+  },
+  {
+   "id": "device",
+   "t": [
+    8.0,
+    10.5
+   ],
+   "title": "Тримач для девайса",
+   "text": "Девайс стоїть у кишені праворуч на повстяній підкладці. Світлова смужка й кнопка — над корпусом, проріз-вітрина на фронті.",
+   "facts": [
+    "кишеня 75.5 мм",
+    "проріз 8 мм"
+   ]
+  },
+  {
+   "id": "nfc",
+   "t": [
+    10.5,
+    12.5
+   ],
+   "title": "NFC-мітка",
+   "text": "Під знаком NFC на верхній грані — мітка. У неї можна записати посилання: магазин, інструкцію або сторінку бренду.",
+   "facts": [
+    "мітка Ø25 мм",
+    "6 мм бетону над нею"
+   ]
+  },
+  {
+   "id": "lid",
+   "t": [
+    12.5,
+    16.5
+   ],
+   "title": "Схована кришка",
+   "text": "Кришка схована в дні, язичок — у виїмці на задній грані. Потягніть — кришка виходить, і стіки висипаються. Шнур Ø4 тримає її щільно.",
+   "facts": [
+    "шнур Ø4 мм",
+    "виїмка 15 × 5 мм"
+   ]
+  },
+  {
+   "id": "explode",
+   "t": [
+    16.5,
+    19.5
+   ],
+   "title": "З чого складається",
+   "text": "Корпус і кришка з декоративного бетону, ущільнювальний шнур, повстяна підкладка, NFC-мітка. Логотип пофарбовано в кольори бренду.",
+   "facts": [
+    "корпус",
+    "кришка",
+    "шнур",
+    "повсть",
+    "NFC-мітка"
+   ]
+  },
+  {
+   "id": "assemble",
+   "t": [
+    19.5,
+    22.0
+   ],
+   "title": "Зібрано",
+   "text": "Усе на місці: кришка в дні, девайс у тримачі, логотип — основна версія брендбука STICKBOX.",
+   "facts": [
+    "120 × 90 × 95 мм",
+    "≈0.77 кг без девайса"
+   ]
+  }
+ ],
+ "effects": [
+  {
+   "type": "xray",
+   "nodes": [
+    "body",
+    "logo_graphite",
+    "logo_tiffany"
+   ],
+   "opacity": 0.16,
+   "ramps": [
+    [
+     4.8,
+     5.3,
+     7.7,
+     8.2
+    ],
+    [
+     10.7,
+     11.1,
+     12.3,
+     12.7
+    ],
+    [
+     13.0,
+     13.5,
+     15.9,
+     16.3
+    ]
+   ],
+   "note": "тим вузлам — прозорий матеріал (opacity, depthWrite=false); ramps: [початок наростання, повне, початок спаду, кінець]"
+  },
+  {
+   "type": "glow",
+   "nodes": [
+    "nfc_tag"
+   ],
+   "color": "#24B6C2",
+   "ramps": [
+    [
+     10.9,
+     11.2,
+     12.2,
+     12.5
+    ]
+   ],
+   "note": "пульсація emissive мітки й кола-хвилі над знаком NFC"
+  }
+ ],
+ "nfc_symbol_pos_m": [
+  -0.032,
+  0.0475,
+  0.015
+ ],
+ "nodes": {
+  "root": "STICKBOX_01",
+  "parts": [
+   "body",
+   "logo_graphite",
+   "logo_tiffany",
+   "lid",
+   "seal_cord",
+   "felt_pad",
+   "nfc_tag",
+   "device",
+   "device_led",
+   "device_button"
+  ],
+  "sticks": {
+   "group": "sticks_inside",
+   "count": 80,
+   "demo": "stick_demo"
+  }
+ },
+ "materials": {
+  "concrete_sand": {
+   "color": "#d7c8b4",
+   "metallic": 0.0,
+   "roughness": 0.86
+  },
+  "concrete_sand_lid": {
+   "color": "#d7c8b4",
+   "metallic": 0.0,
+   "roughness": 0.86
+  },
+  "paint_graphite": {
+   "color": "#4B4D4B",
+   "metallic": 0.0,
+   "roughness": 0.9
+  },
+  "paint_tiffany": {
+   "color": "#24B6C2",
+   "metallic": 0.0,
+   "roughness": 0.9
+  },
+  "silicone_cord": {
+   "color": "#1f9a83",
+   "metallic": 0.0,
+   "roughness": 0.55
+  },
+  "felt": {
+   "color": "#3b3a38",
+   "metallic": 0.0,
+   "roughness": 1.0
+  },
+  "nfc_sticker": {
+   "color": "#eceae4",
+   "metallic": 0.0,
+   "roughness": 0.45
+  },
+  "device_metal": {
+   "color": "#9a7050",
+   "metallic": 0.85,
+   "roughness": 0.32
+  },
+  "device_led": {
+   "color": "#e8eef0",
+   "metallic": 0.0,
+   "roughness": 0.35
+  },
+  "device_button": {
+   "color": "#2b2d30",
+   "metallic": 0.0,
+   "roughness": 0.5
+  },
+  "stick": {
+   "color": "#f1eee6",
+   "metallic": 0.0,
+   "roughness": 0.65
+  }
+ },
+ "cmf_presets": {
+  "Sand Speckle": "#d7c8b4",
+  "Graphite": "#5b5d5c",
+  "Bone White": "#ece6da",
+  "Terracotta": "#b8714f"
+ },
+ "stats": {
+  "triangles": 78946,
+  "glb_mb": 1.58
+ }
+}
