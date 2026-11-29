@@ -99,6 +99,9 @@ def _common(a, b):
 # --------------------------------------------------------------------------
 # де саме (людська назва зони за координатами виробу)
 # --------------------------------------------------------------------------
+LOGO_FRONT = "логотип на фронті (знак і напис)"   # стінки кишень логотипа: силікон виходить із них пружно (тест E3/E4)
+
+
 def where(cx, cy, cz):
     H = v(p.H)
     if math.hypot(cx - d["cav_xc"], cy) < 7 and abs(cz - (d["z_ceil_c"] + v(p.FLARE_H))) < 4:
@@ -113,7 +116,9 @@ def where(cx, cy, cz):
         return "кишеня девайса"
     from . import brand as _br
     if cy < -v(p.D) / 2 + 3 and _br.in_logo(cx, cz, 2.0):
-        return "напис STICKBOX (фронт)"
+        return LOGO_FRONT
+    if cy < -v(p.D) / 2 + v(p.WALL_FRONT_T) + 2 and _br.in_logo(cx, cz, 2.0):
+        return "фронтальна стінка під логотипом (заглиблення 1.0)"
     if cz > H - 3:
         return "верхня грань (знак NFC / кромки)"
     if cz < 1.0:
@@ -510,7 +515,7 @@ def trap_where(q):
     if z0 > d["z_ceil_edge"] - 1.0 and z1 <= d["z_ceil_c"] + 0.05:
         return "купол резервуара" if (x1 - x0) > 30 and (y1 - y0) > 30 else "кромка купола біля стінки (R стелі)"
     if y1 < -v(p.D) / 2 + 3:
-        return "напис STICKBOX (уступи літер)"
+        return "логотип (уступи знака й літер)"
     return where(*q.mean(axis=0))
 
 

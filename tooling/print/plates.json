@@ -51,7 +51,7 @@
   "max_height_mm": 85.7,
   "fits_256": true,
   "watertight": true,
-  "size_mb": 0.27
+  "size_mb": 0.28
  },
  {
   "file": "STICKBOX_01_v3.8_P4_lid_frame_T09a_T09b.3mf",
@@ -64,7 +64,7 @@
   "objects_in_file": 2,
   "layout_mm": [
    170.4,
-   148.5
+   148.2
   ],
   "max_height_mm": 26.5,
   "fits_256": true,
@@ -81,7 +81,7 @@
   "objects_in_file": 1,
   "layout_mm": [
    174.4,
-   149.0
+   148.7
   ],
   "max_height_mm": 13.0,
   "fits_256": true,

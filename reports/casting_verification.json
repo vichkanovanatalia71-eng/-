@@ -92,7 +92,7 @@
  "body_casting": {
   "concrete_solids": 1,
   "concrete_volumes_mm3": [
-   330894.11
+   332452.28
   ],
   "sealed_voids": [
    {
@@ -133,8 +133,8 @@
     ]
    }
   ],
-  "cast_volume_mm3": 330982.78,
-  "design_volume_mm3": 330977.94,
+  "cast_volume_mm3": 332085.48,
+  "design_volume_mm3": 332082.91,
   "extra_concrete_vs_design": {
    "total_mm3": 5.487,
    "pieces": [
@@ -162,8 +162,8 @@
    "pieces": []
   },
   "finished": {
-   "volume_ml": 328.282,
-   "design_volume_ml": 328.277,
+   "volume_ml": 329.361,
+   "design_volume_ml": 329.359,
    "valid": true,
    "bbox": [
     -60.0,
@@ -211,8 +211,8 @@
  },
  "lid_casting": {
   "concrete_solids": 1,
-  "cast_volume_mm3": 58058.48,
-  "design_volume_mm3": 58036.03,
+  "cast_volume_mm3": 57865.87,
+  "design_volume_mm3": 57843.49,
   "extra_vs_design": {
    "total_mm3": 0,
    "pieces": []
@@ -222,26 +222,26 @@
    "pieces": []
   },
   "finished": {
-   "volume_ml": 53.528,
-   "design_volume_ml": 53.478,
+   "volume_ml": 53.353,
+   "design_volume_ml": 53.303,
    "valid": true,
    "extra": {
-    "total_mm3": 28.659,
+    "total_mm3": 28.612,
     "pieces": [
      {
-      "volume_mm3": 28.659,
+      "volume_mm3": 28.612,
       "where": "низ (відкрита грань, шліфування)",
       "bbox": [
        -54.1,
        54.1,
-       -38.6,
+       -38.3,
        44.2,
        -0.0,
        0.61
       ],
       "size": [
        108.2,
-       82.8,
+       82.5,
        0.61
       ]
      }
@@ -255,20 +255,20 @@
   "demold": {
    "T16": {
     "faces": 80864,
-    "area_mm2": 16501.2,
+    "area_mm2": 16454.2,
     "blocked_faces": 44118,
-    "blocked_area_mm2": 2970.337,
+    "blocked_area_mm2": 2965.132,
     "blocked_by_zone": {
-     "гніздо кришки": 2844.98,
+     "гніздо кришки": 2837.82,
      "виїмка язичка кришки (задня грань)": 0.0
     },
-    "blocked_in_cord_groove_mm2": 2970.34,
+    "blocked_in_cord_groove_mm2": 2965.13,
     "blocked_elsewhere_mm2": 0.0
    }
   },
   "air_traps": [
    {
-    "area_mm2": 401.6,
+    "area_mm2": 400.9,
     "where": "гніздо кришки",
     "z_product": [
      11.0,
@@ -279,7 +279,7 @@
      53.2
     ],
     "y": [
-     -37.7,
+     -37.4,
      38.2
     ],
     "slope_deg_min": 0.0,
@@ -298,8 +298,8 @@
      14.3
     ],
     "y": [
-     -36.9,
-     -36.8
+     -36.6,
+     -36.5
     ],
     "slope_deg_min": 1.13,
     "slope_deg_mean": 7.87,
@@ -336,8 +336,8 @@
      14.3
     ],
     "y": [
-     -38.2,
-     -38.1
+     -37.9,
+     -37.8
     ],
     "slope_deg_min": 1.13,
     "slope_deg_mean": 7.94,
@@ -363,44 +363,6 @@
     "formed_by": "T16"
    },
    {
-    "area_mm2": 6.2,
-    "where": "гніздо кришки",
-    "z_product": [
-     11.0,
-     11.01
-    ],
-    "x": [
-     53.6,
-     53.7
-    ],
-    "y": [
-     -9.0,
-     9.5
-    ],
-    "slope_deg_min": 1.13,
-    "slope_deg_mean": 7.94,
-    "formed_by": "T16"
-   },
-   {
-    "area_mm2": 6.2,
-    "where": "гніздо кришки",
-    "z_product": [
-     11.0,
-     11.01
-    ],
-    "x": [
-     -53.7,
-     -53.6
-    ],
-    "y": [
-     -9.0,
-     9.5
-    ],
-    "slope_deg_min": 1.13,
-    "slope_deg_mean": 7.94,
-    "formed_by": "T16"
-   },
-   {
     "area_mm2": 6.1,
     "where": "гніздо кришки",
     "z_product": [
@@ -412,8 +374,8 @@
      -52.3
     ],
     "y": [
-     -9.0,
-     9.5
+     -8.8,
+     9.6
     ],
     "slope_deg_min": 1.13,
     "slope_deg_mean": 7.87,
@@ -431,11 +393,49 @@
      52.4
     ],
     "y": [
-     -9.0,
-     9.5
+     -8.8,
+     9.6
     ],
     "slope_deg_min": 1.13,
     "slope_deg_mean": 7.87,
+    "formed_by": "T16"
+   },
+   {
+    "area_mm2": 6.1,
+    "where": "гніздо кришки",
+    "z_product": [
+     11.0,
+     11.01
+    ],
+    "x": [
+     53.6,
+     53.7
+    ],
+    "y": [
+     -8.8,
+     9.6
+    ],
+    "slope_deg_min": 1.13,
+    "slope_deg_mean": 7.94,
+    "formed_by": "T16"
+   },
+   {
+    "area_mm2": 6.1,
+    "where": "гніздо кришки",
+    "z_product": [
+     11.0,
+     11.01
+    ],
+    "x": [
+     -53.7,
+     -53.6
+    ],
+    "y": [
+     -8.8,
+     9.6
+    ],
+    "slope_deg_min": 1.13,
+    "slope_deg_mean": 7.94,
     "formed_by": "T16"
    }
   ]
@@ -443,27 +443,27 @@
  "deviation_body": {
   "cast_to_design": {
    "samples": 30000,
-   "max_mm": 0.3792,
+   "max_mm": 0.3748,
    "p99_mm": 0.0,
-   "p999_mm": 0.0036,
-   "share_over_0p05": 0.00027,
+   "p999_mm": 0.0001,
+   "share_over_0p05": 0.00033,
    "clusters_over_0p05": {
     "виїмка язичка кришки (задня грань)": {
-     "points": 8,
-     "max_mm": 0.379
+     "points": 10,
+     "max_mm": 0.375
     }
    }
   },
   "design_to_cast": {
    "samples": 30000,
-   "max_mm": 0.2159,
+   "max_mm": 0.2282,
    "p99_mm": 0.0,
-   "p999_mm": 0.0046,
-   "share_over_0p05": 0.00027,
+   "p999_mm": 0.0,
+   "share_over_0p05": 0.00017,
    "clusters_over_0p05": {
     "виїмка язичка кришки (задня грань)": {
-     "points": 8,
-     "max_mm": 0.216
+     "points": 5,
+     "max_mm": 0.228
     }
    }
   }
@@ -472,34 +472,34 @@
   "cast_to_design": {
    "samples": 30000,
    "max_mm": 0.2536,
-   "p99_mm": 0.0579,
-   "p999_mm": 0.228,
-   "share_over_0p05": 0.01043,
+   "p99_mm": 0.0615,
+   "p999_mm": 0.2356,
+   "share_over_0p05": 0.0106,
    "clusters_over_0p05": {
     "низ (відкрита грань, шліфування)": {
-     "points": 287,
+     "points": 295,
      "max_mm": 0.254
     },
     "виїмка язичка кришки (задня грань)": {
-     "points": 26,
+     "points": 23,
      "max_mm": 0.245
     }
    }
   },
   "design_to_cast": {
    "samples": 30000,
-   "max_mm": 0.1781,
-   "p99_mm": 0.0164,
-   "p999_mm": 0.1557,
-   "share_over_0p05": 0.0067,
+   "max_mm": 0.1785,
+   "p99_mm": 0.0146,
+   "p999_mm": 0.1526,
+   "share_over_0p05": 0.0063,
    "clusters_over_0p05": {
     "низ (відкрита грань, шліфування)": {
-     "points": 189,
+     "points": 176,
      "max_mm": 0.178
     },
     "виїмка язичка кришки (задня грань)": {
-     "points": 12,
-     "max_mm": 0.16
+     "points": 13,
+     "max_mm": 0.164
     }
    }
   }
@@ -509,28 +509,28 @@
    {
     "z": 0.5,
     "width_x": 111.936,
-    "depth_y": 81.436
+    "depth_y": 81.136
    },
    {
     "z": 5.5,
     "width_x": 109.856,
-    "depth_y": 79.356
+    "depth_y": 79.056
    },
    {
     "z": 8.5,
     "width_x": 109.777,
-    "depth_y": 79.277
+    "depth_y": 78.977
    },
    {
     "z": 13.5,
     "width_x": 109.647,
-    "depth_y": 79.147
+    "depth_y": 78.847
    }
   ],
   "socket_roof_z": 14.5,
   "socket_design": {
    "width_x": 110.0,
-   "depth_y": 79.5,
+   "depth_y": 79.2,
    "roof_z": 14.5
   },
   "reservoir": {
@@ -538,7 +538,7 @@
    "ceiling_z_main": 85.784,
    "ceiling_z_arm": 84.914,
    "width_x_main_z50": 84.002,
-   "depth_y_main_z50": 78.191,
+   "depth_y_main_z50": 77.891,
    "design_ceiling_c": 86.0,
    "design_ceiling_edge": 84.0
   },
@@ -633,12 +633,12 @@
   ]
  },
  "reservoir_ml": {
-  "cast": 514.214,
-  "design": 514.214
+  "cast": 512.524,
+  "design": 512.524
  },
  "water_fill_ml": {
-  "cast": 583.684,
-  "design": 583.729
+  "cast": 581.707,
+  "design": 581.752
  },
  "fit": {
   "device": {
@@ -683,41 +683,41 @@
   }
  },
  "forming": {
-  "T15": 54173.1,
-  "T07": 37566.8,
+  "T15": 54451.7,
+  "T07": 37484.8,
   "T05": 0.0,
   "T04": 0.0,
-  "open": 1394.0
+  "open": 1427.9
  },
  "forming_T04_min_dist_mm": 4.491,
  "demold_body": {
   "T15": {
-   "faces": 104207,
-   "area_mm2": 54173.1,
-   "blocked_faces": 18505,
-   "blocked_area_mm2": 706.255,
+   "faces": 105833,
+   "area_mm2": 54451.7,
+   "blocked_faces": 20077,
+   "blocked_area_mm2": 2102.787,
    "blocked_by_zone": {
-    "напис STICKBOX (фронт)": 688.5,
-    "верхня грань (знак NFC / кромки)": 0.0,
-    "стик шпильки отвору Ø8 з гніздом сердечника (розтруб)": 0.3
+    "логотип на фронті (знак і напис)": 2080.48,
+    "верхня плита: край кишені NFC-мітки ↔ воронка": 0.0,
+    "стик шпильки отвору Ø8 з гніздом сердечника (розтруб)": 0.42
    }
   },
   "T07": {
-   "faces": 23097,
-   "area_mm2": 37566.8,
+   "faces": 23049,
+   "area_mm2": 37484.8,
    "blocked_faces": 0,
    "blocked_area_mm2": 0.0,
    "blocked_by_zone": {}
   },
   "T15_front_peel": {
-   "faces": 27486,
-   "area_mm2": 8403.3,
-   "blocked_area_mm2": 0.006
+   "faces": 22299,
+   "area_mm2": 4430.7,
+   "blocked_area_mm2": 0.001
   }
  },
  "air_traps_body": [
   {
-   "area_mm2": 4515.3,
+   "area_mm2": 4495.3,
    "where": "купол резервуара",
    "z_product": [
     84.51,
@@ -728,7 +728,7 @@
     48.2
    ],
    "y": [
-    -32.6,
+    -32.2,
     33.1
    ],
    "slope_deg_min": 0.26,
@@ -736,7 +736,7 @@
    "formed_by": "T07"
   },
   {
-   "area_mm2": 1054.5,
+   "area_mm2": 1046.2,
    "where": "низ колонки тримача (стеля гнізда кришки, z 14.5)",
    "z_product": [
     14.5,
@@ -744,10 +744,10 @@
    ],
    "x": [
     27.0,
-    54.7
+    54.8
    ],
    "y": [
-    -39.3,
+    -39.0,
     -1.7
    ],
    "slope_deg_min": 0.0,
@@ -796,7 +796,7 @@
    "area_mm2": 88.8,
    "where": "кромка купола біля стінки (R стелі)",
    "z_product": [
-    85.24,
+    85.25,
     85.5
    ],
    "x": [
@@ -804,30 +804,30 @@
     12.9
    ],
    "y": [
-    -34.1,
-    -32.8
+    -33.8,
+    -32.5
    ],
-   "slope_deg_min": 0.54,
+   "slope_deg_min": 0.55,
    "slope_deg_mean": 8.94,
    "formed_by": "T07"
   },
   {
-   "area_mm2": 87.7,
+   "area_mm2": 87.2,
    "where": "кромка купола біля стінки (R стелі)",
    "z_product": [
     85.24,
-    85.49
+    85.5
    ],
    "x": [
     -49.6,
     -48.3
    ],
    "y": [
-    -27.2,
+    -26.9,
     27.7
    ],
-   "slope_deg_min": 0.46,
-   "slope_deg_mean": 8.85,
+   "slope_deg_min": 0.41,
+   "slope_deg_mean": 8.81,
    "formed_by": "T07"
   },
   {
@@ -869,10 +869,10 @@
    "formed_by": "T07"
   },
   {
-   "area_mm2": 32.0,
+   "area_mm2": 31.5,
    "where": "кромка купола біля стінки (R стелі)",
    "z_product": [
-    85.23,
+    85.24,
     85.62
    ],
    "x": [
@@ -880,11 +880,11 @@
     19.8
    ],
    "y": [
-    -27.4,
+    -27.1,
     -8.0
    ],
-   "slope_deg_min": 3.8,
-   "slope_deg_mean": 8.58,
+   "slope_deg_min": 3.86,
+   "slope_deg_mean": 8.6,
    "formed_by": "T07"
   },
   {
@@ -907,6 +907,25 @@
    "formed_by": "T07"
   },
   {
+   "area_mm2": 18.3,
+   "where": "логотип (уступи знака й літер)",
+   "z_product": [
+    70.3,
+    73.84
+   ],
+   "x": [
+    -5.3,
+    14.0
+   ],
+   "y": [
+    -45.0,
+    -44.0
+   ],
+   "slope_deg_min": 8.32,
+   "slope_deg_mean": 10.63,
+   "formed_by": "T15"
+  },
+  {
    "area_mm2": 16.2,
    "where": "кромка купола біля стінки (R стелі)",
    "z_product": [
@@ -926,22 +945,22 @@
    "formed_by": "T07"
   },
   {
-   "area_mm2": 13.5,
+   "area_mm2": 13.6,
    "where": "кромка купола біля стінки (R стелі)",
    "z_product": [
-    85.21,
-    85.43
+    85.2,
+    85.44
    ],
    "x": [
     -49.4,
     -43.0
    ],
    "y": [
-    -33.9,
-    -27.5
+    -33.6,
+    -27.2
    ],
-   "slope_deg_min": 2.01,
-   "slope_deg_mean": 8.77,
+   "slope_deg_min": 2.0,
+   "slope_deg_mean": 8.83,
    "formed_by": "T07"
   },
   {
@@ -956,10 +975,10 @@
     19.6
    ],
    "y": [
-    -33.9,
-    -27.6
+    -33.6,
+    -27.3
    ],
-   "slope_deg_min": 2.02,
+   "slope_deg_min": 2.01,
    "slope_deg_mean": 8.82,
    "formed_by": "T07"
   },
@@ -1003,6 +1022,25 @@
   },
   {
    "area_mm2": 12.6,
+   "where": "логотип (уступи знака й літер)",
+   "z_product": [
+    60.71,
+    61.08
+   ],
+   "x": [
+    6.2,
+    10.4
+   ],
+   "y": [
+    -44.7,
+    -44.3
+   ],
+   "slope_deg_min": 5.13,
+   "slope_deg_mean": 5.13,
+   "formed_by": "T15"
+  },
+  {
+   "area_mm2": 12.6,
    "where": "кромка купола біля стінки (R стелі)",
    "z_product": [
     84.32,
@@ -1021,15 +1059,34 @@
    "formed_by": "T07"
   },
   {
-   "area_mm2": 7.8,
-   "where": "напис STICKBOX (уступи літер)",
+   "area_mm2": 12.0,
+   "where": "логотип (уступи знака й літер)",
    "z_product": [
-    44.5,
-    44.5
+    52.91,
+    53.29
    ],
    "x": [
-    -28.1,
-    -25.5
+    3.1,
+    7.1
+   ],
+   "y": [
+    -44.7,
+    -44.3
+   ],
+   "slope_deg_min": 5.32,
+   "slope_deg_mean": 5.32,
+   "formed_by": "T15"
+  },
+  {
+   "area_mm2": 9.0,
+   "where": "логотип (уступи знака й літер)",
+   "z_product": [
+    24.65,
+    24.65
+   ],
+   "x": [
+    -26.4,
+    -23.4
    ],
    "y": [
     -44.7,
@@ -1059,84 +1116,160 @@
    "formed_by": "T07"
   },
   {
-   "area_mm2": 5.8,
-   "where": "напис STICKBOX (уступи літер)",
+   "area_mm2": 6.9,
+   "where": "логотип (уступи знака й літер)",
    "z_product": [
-    47.42,
-    48.19
+    24.45,
+    24.65
    ],
    "x": [
-    -17.7,
-    -12.2
-   ],
-   "y": [
-    -45.0,
-    -44.0
-   ],
-   "slope_deg_min": 4.28,
-   "slope_deg_mean": 8.24,
-   "formed_by": "T15"
-  },
-  {
-   "area_mm2": 5.8,
-   "where": "напис STICKBOX (уступи літер)",
-   "z_product": [
-    44.34,
-    44.5
-   ],
-   "x": [
-    9.4,
-    15.1
+    7.1,
+    13.9
    ],
    "y": [
     -45.0,
     -44.0
    ],
    "slope_deg_min": 0.0,
-   "slope_deg_mean": 1.49,
+   "slope_deg_mean": 1.62,
    "formed_by": "T15"
   },
   {
-   "area_mm2": 3.3,
-   "where": "напис STICKBOX (уступи літер)",
+   "area_mm2": 4.1,
+   "where": "логотип (уступи знака й літер)",
    "z_product": [
-    44.43,
-    44.65
+    24.57,
+    24.85
    ],
    "x": [
-    -36.7,
-    -33.4
+    -36.0,
+    -32.1
    ],
    "y": [
     -45.0,
     -44.0
    ],
-   "slope_deg_min": 0.39,
-   "slope_deg_mean": 6.81,
+   "slope_deg_min": 0.26,
+   "slope_deg_mean": 7.32,
+   "formed_by": "T15"
+  },
+  {
+   "area_mm2": 3.5,
+   "where": "логотип (уступи знака й літер)",
+   "z_product": [
+    24.63,
+    24.85
+   ],
+   "x": [
+    -11.4,
+    -8.0
+   ],
+   "y": [
+    -45.0,
+    -44.1
+   ],
+   "slope_deg_min": 0.18,
+   "slope_deg_mean": 7.51,
+   "formed_by": "T15"
+  },
+  {
+   "area_mm2": 3.2,
+   "where": "логотип (уступи знака й літер)",
+   "z_product": [
+    24.65,
+    24.65
+   ],
+   "x": [
+    29.4,
+    30.5
+   ],
+   "y": [
+    -44.7,
+    -44.3
+   ],
+   "slope_deg_min": 0.0,
+   "slope_deg_mean": 0.0,
    "formed_by": "T15"
   },
   {
    "area_mm2": 3.1,
-   "where": "напис STICKBOX (уступи літер)",
+   "where": "логотип (уступи знака й літер)",
    "z_product": [
-    37.07,
-    37.14
+    24.65,
+    24.65
    ],
    "x": [
-    11.3,
-    14.5
+    3.5,
+    4.6
+   ],
+   "y": [
+    -44.7,
+    -44.3
+   ],
+   "slope_deg_min": 0.0,
+   "slope_deg_mean": 0.0,
+   "formed_by": "T15"
+  },
+  {
+   "area_mm2": 3.1,
+   "where": "логотип (уступи знака й літер)",
+   "z_product": [
+    24.66,
+    24.85
+   ],
+   "x": [
+    21.5,
+    24.6
+   ],
+   "y": [
+    -45.0,
+    -44.1
+   ],
+   "slope_deg_min": 0.29,
+   "slope_deg_mean": 6.49,
+   "formed_by": "T15"
+  },
+  {
+   "area_mm2": 3.1,
+   "where": "логотип (уступи знака й літер)",
+   "z_product": [
+    24.65,
+    24.65
+   ],
+   "x": [
+    36.5,
+    37.6
+   ],
+   "y": [
+    -44.7,
+    -44.3
+   ],
+   "slope_deg_min": 0.0,
+   "slope_deg_mean": 0.0,
+   "formed_by": "T15"
+  },
+  {
+   "area_mm2": 3.1,
+   "where": "логотип (уступи знака й літер)",
+   "z_product": [
+    16.69,
+    16.78
+   ],
+   "x": [
+    9.9,
+    12.9
    ],
    "y": [
     -45.0,
     -44.0
    ],
    "slope_deg_min": 0.0,
-   "slope_deg_mean": 1.27,
+   "slope_deg_mean": 1.73,
    "formed_by": "T15"
   }
  ],
  "uplift": {
-  "core_displaced_ml": 644.8,
+  "core_displaced_ml": 642.6,
   "core_uplift_N": 14.5,
   "per_rod_N": 3.6,
   "rods": "4 × M5 (переріз за різьбою 14.2 мм², клас 4.6: Rm 400 МПа → ≈5.7 кН на шпильку)",
@@ -1154,16 +1287,16 @@
     "min_gap_mm": 3.92,
     "at": [
      56.1,
-     25.7,
+     -21.5,
      0.3
     ],
     "where": "низ (відкрита грань, шліфування)",
     "lead_in_zone": true,
-    "min_gap_above_lead_in_mm": 4.851,
+    "min_gap_above_lead_in_mm": 4.927,
     "at_above": [
-     -22.0,
-     -6.5,
-     88.8
+     -21.8,
+     -6.7,
+     88.7
     ],
     "where_above": "верхня плита: край кишені NFC-мітки ↔ воронка"
    },
@@ -1173,18 +1306,18 @@
      0.0,
      0.0
     ],
-    "min_gap_mm": 3.62,
+    "min_gap_mm": 3.621,
     "at": [
      56.4,
-     25.7,
+     -21.5,
      0.3
     ],
     "where": "низ (відкрита грань, шліфування)",
     "lead_in_zone": true,
-    "min_gap_above_lead_in_mm": 4.738,
+    "min_gap_above_lead_in_mm": 4.737,
     "at_above": [
      55.3,
-     -7.7,
+     20.4,
      2.8
     ],
     "where_above": "гніздо кришки"
@@ -1198,16 +1331,16 @@
     "min_gap_mm": 3.705,
     "at": [
      56.3,
-     9.8,
+     -21.3,
      0.3
     ],
     "where": "низ (відкрита грань, шліфування)",
     "lead_in_zone": true,
-    "min_gap_above_lead_in_mm": 4.727,
+    "min_gap_above_lead_in_mm": 4.667,
     "at_above": [
-     -22.0,
-     -6.0,
-     88.6
+     -21.6,
+     -6.5,
+     88.7
     ],
     "where_above": "верхня плита: край кишені NFC-мітки ↔ воронка"
    },
@@ -1217,21 +1350,21 @@
      0.3,
      0.0
     ],
-    "min_gap_mm": 3.636,
+    "min_gap_mm": 3.623,
     "at": [
-     -38.8,
+     15.0,
      41.4,
      0.3
     ],
     "where": "низ (відкрита грань, шліфування)",
     "lead_in_zone": true,
-    "min_gap_above_lead_in_mm": 4.685,
+    "min_gap_above_lead_in_mm": 4.737,
     "at_above": [
-     -22.0,
-     -6.2,
-     88.8
+     -16.5,
+     40.3,
+     2.8
     ],
-    "where_above": "верхня плита: край кишені NFC-мітки ↔ воронка"
+    "where_above": "гніздо кришки"
    },
    {
     "shift": [
@@ -1239,18 +1372,18 @@
      0.212,
      0.0
     ],
-    "min_gap_mm": 3.721,
+    "min_gap_mm": 3.709,
     "at": [
-     -39.0,
+     14.8,
      41.3,
      0.3
     ],
     "where": "низ (відкрита грань, шліфування)",
     "lead_in_zone": true,
-    "min_gap_above_lead_in_mm": 4.825,
+    "min_gap_above_lead_in_mm": 4.824,
     "at_above": [
-     -55.2,
-     -18.7,
+     -19.1,
+     40.2,
      2.7
     ],
     "where_above": "гніздо кришки"
@@ -1261,10 +1394,10 @@
      0.0,
      0.0
     ],
-    "min_gap_mm": 3.638,
+    "min_gap_mm": 3.642,
     "at": [
      -56.4,
-     -3.1,
+     17.9,
      0.3
     ],
     "where": "низ (відкрита грань, шліфування)",
@@ -1272,8 +1405,8 @@
     "min_gap_above_lead_in_mm": 4.738,
     "at_above": [
      -55.3,
-     -18.5,
-     2.8
+     17.6,
+     2.7
     ],
     "where_above": "гніздо кришки"
    },
@@ -1283,21 +1416,21 @@
      -0.212,
      0.0
     ],
-    "min_gap_mm": 3.721,
+    "min_gap_mm": 3.725,
     "at": [
      -56.3,
-     10.9,
+     -3.1,
      0.3
     ],
     "where": "низ (відкрита грань, шліфування)",
     "lead_in_zone": true,
-    "min_gap_above_lead_in_mm": 4.754,
+    "min_gap_above_lead_in_mm": 4.781,
     "at_above": [
-     7.5,
+     -9.2,
      -39.2,
-     35.6
+     14.7
     ],
-    "where_above": "резервуар / стінки"
+    "where_above": "фронтальна стінка під логотипом (заглиблення 1.0)"
    },
    {
     "shift": [
@@ -1305,21 +1438,21 @@
      -0.3,
      0.0
     ],
-    "min_gap_mm": 3.923,
+    "min_gap_mm": 3.918,
     "at": [
      56.1,
-     9.3,
+     -21.8,
      0.3
     ],
     "where": "низ (відкрита грань, шліфування)",
     "lead_in_zone": true,
-    "min_gap_above_lead_in_mm": 4.667,
+    "min_gap_above_lead_in_mm": 4.694,
     "at_above": [
-     -36.2,
+     3.2,
      -39.3,
-     35.6
+     14.8
     ],
-    "where_above": "резервуар / стінки"
+    "where_above": "фронтальна стінка під логотипом (заглиблення 1.0)"
    },
    {
     "shift": [
@@ -1327,24 +1460,24 @@
      -0.212,
      0.0
     ],
-    "min_gap_mm": 3.713,
+    "min_gap_mm": 3.705,
     "at": [
      56.3,
-     25.5,
+     -21.7,
      0.3
     ],
     "where": "низ (відкрита грань, шліфування)",
     "lead_in_zone": true,
-    "min_gap_above_lead_in_mm": 4.755,
+    "min_gap_above_lead_in_mm": 4.78,
     "at_above": [
      -36.2,
      -39.2,
-     35.6
+     14.6
     ],
-    "where_above": "резервуар / стінки"
+    "where_above": "фронтальна стінка під логотипом (заглиблення 1.0)"
    }
   ],
-  "worst_min_gap_mm": 3.62,
+  "worst_min_gap_mm": 3.621,
   "worst_above_lead_in_mm": 4.667,
   "tab_preload_at_worst_mm": 0.7
  },
@@ -1353,28 +1486,28 @@
    {
     "z": 0.5,
     "width_x": 111.936,
-    "depth_y": 81.436
+    "depth_y": 81.136
    },
    {
     "z": 5.5,
     "width_x": 109.856,
-    "depth_y": 79.356
+    "depth_y": 79.056
    },
    {
     "z": 8.5,
     "width_x": 109.777,
-    "depth_y": 79.277
+    "depth_y": 78.977
    },
    {
     "z": 13.5,
     "width_x": 109.647,
-    "depth_y": 79.147
+    "depth_y": 78.847
    }
   ],
   "socket_roof_z": 14.5,
   "socket_design": {
    "width_x": 110.0,
-   "depth_y": 79.5,
+   "depth_y": 79.2,
    "roof_z": 14.5
   },
   "reservoir": {
@@ -1382,7 +1515,7 @@
    "ceiling_z_main": 85.784,
    "ceiling_z_arm": 84.914,
    "width_x_main_z50": 84.002,
-   "depth_y_main_z50": 78.191,
+   "depth_y_main_z50": 77.891,
    "design_ceiling_c": 86.0,
    "design_ceiling_edge": 84.0
   },

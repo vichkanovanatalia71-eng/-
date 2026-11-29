@@ -1,6 +1,6 @@
-# STICKBOX 01 Monolith — CAD-модель (v3.7.1)
+# STICKBOX 01 Monolith — CAD-модель (v3.8)
 
-Дата збірки пакета: 2026-11-28. Розміри — **міліметри**. Формат — **STEP AP214** (точна B-Rep геометрія: Fusion 360, SolidWorks, Onshape, FreeCAD, КОМПАС-3D, Inventor, Rhino, CATIA). Кожен файл перед пакуванням відкрито заново й перевірено: тіла коректні, об'єм і габарит — у таблицях нижче.
+Дата збірки пакета: 2026-11-29. Розміри — **міліметри**. Формат — **STEP AP214** (точна B-Rep геометрія: Fusion 360, SolidWorks, Onshape, FreeCAD, КОМПАС-3D, Inventor, Rhino, CATIA). Кожен файл перед пакуванням відкрито заново й перевірено: тіла коректні, об'єм і габарит — у таблицях нижче.
 
 ## Що в архіві
 
@@ -21,40 +21,40 @@
 
 | Файл | Що це | Матеріал | Об'єм, мл | Габарит X × Y × Z, мм | Тіла коректні |
 |---|---|---|---|---|---|
-| `01_product_STEP/00_STICKBOX_01_Monolith_assembly.step` | Збірка виробу: усі деталі на місцях, з назвами й кольорами | — | 439.3 | 120.0 × 90.0 × 143.1 | так |
-| `01_product_STEP/01_body_concrete.step` | Корпус (моноліт) | декоративний бетон | 328.2 | 120.0 × 90.0 × 95.0 | так |
-| `01_product_STEP/02_lid_concrete.step` | Кришка (схована в дні, з язичком) | декоративний бетон | 53.5 | 108.2 × 82.8 × 14.0 | так |
-| `01_product_STEP/03_seal_silicone_sponge_cord_D4_installed.step` | Ущільнювач у канавці кришки (встановлений, стиснутий) | шнур-губка силікон Ø4, покупний | 3.1 | 109.8 × 79.3 × 3.9 | так |
-| `01_product_STEP/03b_seal_sponge_cord_D4_free_loop.step` | Ущільнювач — відріз 338 мм у вільному стані (петля) | шнур-губка силікон Ø4, покупний | 4.3 | 111.7 × 111.7 × 4.0 | так |
+| `01_product_STEP/00_STICKBOX_01_Monolith_assembly.step` | Збірка виробу: усі деталі на місцях, з назвами й кольорами | — | 441.9 | 120.0 × 90.0 × 143.1 | так |
+| `01_product_STEP/01_body_concrete.step` | Корпус (моноліт) | декоративний бетон | 329.8 | 120.0 × 90.0 × 95.0 | так |
+| `01_product_STEP/02_lid_concrete.step` | Кришка (схована в дні, з язичком) | декоративний бетон | 53.3 | 108.2 × 82.5 × 14.0 | так |
+| `01_product_STEP/03_seal_silicone_sponge_cord_D4_installed.step` | Ущільнювач у канавці кришки (встановлений, стиснутий) | шнур-губка силікон Ø4, покупний | 3.1 | 109.8 × 79.0 × 3.9 | так |
+| `01_product_STEP/03b_seal_sponge_cord_D4_free_loop.step` | Ущільнювач — відріз 338 мм у вільному стані (петля) | шнур-губка силікон Ø4, покупний | 4.2 | 111.5 × 111.5 × 4.0 | так |
 | `01_product_STEP/04_felt_pad_device_pocket.step` | Повстяна підкладка на дно кишені девайса | повсть 2 мм на клеї, покупна | 0.6 | 12.9 × 27.1 × 2.0 | так |
-| `01_product_STEP/07_paint_mask_GREY_RAL7016_STICK_and_mark_bar.step` | Фарба в заглибленнях напису: «STICK» і риска знака (сірий) | фарба (тіло заливки) | 0.2 | 46.9 × 1.0 × 9.3 | так |
-| `01_product_STEP/08_paint_mask_TEAL_BOX_and_mark_swoosh.step` | Фарба в заглибленнях напису: «BOX», хвиля знака і знак NFC (бірюзовий) | фарба (тіло заливки) | 0.2 | 76.5 × 36.7 × 59.7 | так |
+| `01_product_STEP/07_paint_mask_GRAPHITE_4B4D4B_STICK_and_mark_i.step` | Фарба в заглибленнях: «STICK» і знак «i» — стік і «крапка» (Brand Graphite #4B4D4B) | фарба (тіло заливки) | 0.6 | 53.7 × 1.0 × 47.0 | так |
+| `01_product_STEP/08_paint_mask_TIFFANY_24B6C2_BOX_swoosh_NFC.step` | Фарба в заглибленнях: «BOX», хвиля знака і знак NFC на верху (Brand Tiffany #24B6C2) | фарба (тіло заливки) | 1.0 | 76.1 × 36.7 × 80.6 | так |
 | `01_product_STEP/90_ref_IQOS_ILUMA_ONE_envelope.step` | Довідково: габарит девайса IQOS ILUMA ONE (для посадки) | — | 53.2 | 16.4 × 30.6 × 121.6 | так |
 | `01_product_STEP/91_ref_NFC_tag_D25_purchased.step` | Довідково: NFC-мітка Ø25 (покупна, клеїться в кишеню стелі) | — | 0.2 | 25.0 × 25.0 × 0.5 | так |
 
-Деталі збірки: `01_body_concrete`, `02_lid_concrete`, `03_seal_silicone_sponge_cord_D4_installed`, `04_felt_pad_device_pocket`, `07_paint_mask_GREY_RAL7016_STICK_and_mark_bar`, `08_paint_mask_TEAL_BOX_and_mark_swoosh`, `90_ref_ILUMA_ONE_envelope`, `91_ref_NFC_tag_D25`.
+Деталі збірки: `01_body_concrete`, `02_lid_concrete`, `03_seal_silicone_sponge_cord_D4_installed`, `04_felt_pad_device_pocket`, `07_paint_mask_GRAPHITE_4B4D4B_STICK_and_mark_i`, `08_paint_mask_TIFFANY_24B6C2_BOX_swoosh_NFC`, `90_ref_ILUMA_ONE_envelope`, `91_ref_NFC_tag_D25`.
 
 ## Оснащення
 
 | Файл | Що це | Друк / матеріал | Об'єм, мл | Габарит X × Y × Z, мм | Тіла коректні |
 |---|---|---|---|---|---|
-| `02_tooling_STEP/T01_body_master.step` | Майстер-модель зовнішньої форми корпусу | смола | 975.1 | 120.2 × 90.2 × 95.7 | так |
+| `02_tooling_STEP/T01_body_master.step` | Майстер-модель зовнішньої форми корпусу | смола | 974.2 | 120.2 × 90.2 × 95.7 | так |
 | `02_tooling_STEP/T02a_body_frame_front.step` | Каркас форми корпусу, передня половина | PETG | 239.7 | 184.2 × 74.6 × 110.7 | так |
 | `02_tooling_STEP/T02b_body_frame_back.step` | Каркас форми корпусу, задня половина | PETG | 238.0 | 184.2 × 73.1 × 110.7 | так |
 | `02_tooling_STEP/T03_body_base_plate.step` | Плита заливки силікону (корпус) | PETG | 172.2 | 188.2 × 158.2 × 14.0 | так |
 | `02_tooling_STEP/T04_finger_stiffener.step` | Ребро «пальця» кишені (лишається в силіконі) | PETG | 16.5 | 18.0 × 48.0 × 86.2 | так |
-| `02_tooling_STEP/T05_core_spine_bridge.step` | Хребет сердечника з мостом | PETG | 414.8 | 166.1 × 136.0 × 85.7 | так |
-| `02_tooling_STEP/T06_core_mold.step` | Форма силіконової чашки сердечника | смола | 685.1 | 139.2 × 101.2 × 102.7 | так |
-| `02_tooling_STEP/T08_lid_master.step` | Майстер-модель кришки | смола | 57.9 | 108.4 × 83.0 × 14.5 | так |
-| `02_tooling_STEP/T09a_lid_frame_front.step` | Каркас форми кришки, передня половина | PETG | 63.0 | 170.4 × 70.0 × 26.5 | так |
-| `02_tooling_STEP/T09b_lid_frame_back.step` | Каркас форми кришки, задня половина | PETG | 62.6 | 170.4 × 68.5 × 26.5 | так |
-| `02_tooling_STEP/T10_lid_base_plate.step` | Плита заливки силікону (кришка) | PETG | 126.5 | 174.4 × 149.0 × 13.0 | так |
+| `02_tooling_STEP/T05_core_spine_bridge.step` | Хребет сердечника з мостом | PETG | 413.2 | 166.1 × 136.0 × 85.7 | так |
+| `02_tooling_STEP/T06_core_mold.step` | Форма силіконової чашки сердечника | смола | 687.4 | 139.2 × 101.2 × 102.7 | так |
+| `02_tooling_STEP/T08_lid_master.step` | Майстер-модель кришки | смола | 57.7 | 108.4 × 82.7 × 14.5 | так |
+| `02_tooling_STEP/T09a_lid_frame_front.step` | Каркас форми кришки, передня половина | PETG | 63.0 | 170.4 × 69.8 × 26.5 | так |
+| `02_tooling_STEP/T09b_lid_frame_back.step` | Каркас форми кришки, задня половина | PETG | 62.6 | 170.4 × 68.3 × 26.5 | так |
+| `02_tooling_STEP/T10_lid_base_plate.step` | Плита заливки силікону (кришка) | PETG | 126.2 | 174.4 × 148.7 × 13.0 | так |
 | `02_tooling_STEP/T13_gauge_hole_go_7p90.step` | Прохідний калібр отвору Ø7.90 | смола | 2.9 | 12.0 × 12.0 × 34.0 | так |
 | `02_tooling_STEP/T14_gauge_stick_heets.step` | Імітатор стіка HEETS Ø7.42 × 45 | смола | 1.9 | 7.4 × 7.4 × 45.0 | так |
 | `02_tooling_STEP/T17_stiffener_holder.step` | Тримач ребра T04 на час заливки силікону | PETG | 12.6 | 51.4 × 122.8 × 12.0 | так |
-| `02_tooling_STEP/reference/T07_ref_cast_part_core_silicone.step` | Довідково: силіконова чашка сердечника (відливається у T06) | силікон | 325.1 | 113.3 × 87.2 × 93.7 | так |
-| `02_tooling_STEP/reference/T15_ref_outer_silicone_mold_body.step` | Довідково: силіконовий блок форми корпусу (відливається в T02 навколо T01) | силікон | 920.7 | 150.2 × 120.2 × 110.7 | так |
-| `02_tooling_STEP/reference/T16_ref_silicone_mold_lid.step` | Довідково: силіконовий блок форми кришки (відливається в T09 навколо T08) | силікон | 327.5 | 136.4 × 111.0 × 26.5 | так |
+| `02_tooling_STEP/reference/T07_ref_cast_part_core_silicone.step` | Довідково: силіконова чашка сердечника (відливається у T06) | силікон | 324.3 | 113.3 × 86.9 × 93.7 | так |
+| `02_tooling_STEP/reference/T15_ref_outer_silicone_mold_body.step` | Довідково: силіконовий блок форми корпусу (відливається в T02 навколо T01) | силікон | 921.5 | 150.2 × 120.2 × 110.7 | так |
+| `02_tooling_STEP/reference/T16_ref_silicone_mold_lid.step` | Довідково: силіконовий блок форми кришки (відливається в T09 навколо T08) | силікон | 326.6 | 136.4 × 110.7 × 26.5 | так |
 
 Столи для друку оснащення (3MF, 256 × 256) — `tooling/print/` у репозиторії; ТЗ і повний пакет для виробника силіконових форм — `handoff/`.
 
@@ -67,7 +67,7 @@
 
 ## Параметрична модель (04_parametric_source)
 
-Python 3.13, CadQuery 2.8 (OpenCASCADE 7.9), numpy, scipy, shapely, trimesh, matplotlib; для симуляції місткості — MuJoCo. Шрифт напису — Montserrat Bold (SIL OFL 1.1, ліцензія поруч у `fonts/`).
+Python 3.13, CadQuery 2.8 (OpenCASCADE 7.9), numpy, scipy, shapely, trimesh, matplotlib; для симуляції місткості — MuJoCo. Шрифт напису — Montserrat ExtraBold (SIL OFL 1.1, ліцензія поруч у `fonts/`).
 
 ```
 cd cad
