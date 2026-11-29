@@ -1,0 +1,33 @@
+{
+ "file": "STICKBOX_01_v3.8_body_lid.stl",
+ "triangles": 242830,
+ "shells": 2,
+ "watertight": true,
+ "volume_ml": 383.5,
+ "bbox_mm": [
+  243.2,
+  90.0,
+  95.0
+ ],
+ "body": {
+  "triangles": 136238,
+  "volume_ml": 330.2,
+  "bbox_mm": [
+   120.0,
+   90.0,
+   95.0
+  ],
+  "watertight": true
+ },
+ "lid": {
+  "triangles": 106592,
+  "volume_ml": 53.3,
+  "bbox_mm": [
+   108.2,
+   82.5,
+   14.0
+  ],
+  "watertight": true
+ },
+ "section_y": -20.5
+}
