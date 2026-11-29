@@ -1,4 +1,4 @@
-# STICKBOX 01 Monolith — інженерний пакет (ревізія v3.7.1)
+# STICKBOX 01 Monolith — інженерний пакет (ревізія v3.8)
 
 Контейнер для використаних стіків TEREA / HEETS із тримачем IQOS ILUMA ONE. Корпус і кришка — з декоративного бетону,
 відливаються в силіконові форми. Пакет містить параметричну CAD-модель, файли для друку оснащення, креслення,
@@ -12,7 +12,8 @@
 | ![Розріз](renders/08_section_funnel_sticks.png) | ![Вибухова схема](renders/07_exploded.png) |
 | ![Виїмка ззаду](renders/12_detail_finger_recess_back.png) | ![Г-резервуар у розрізі](renders/18_section_L_reservoir.png) |
 | ![Кнопка і смужка девайса над корпусом](renders/17_device_controls_above_slot.png) | ![Оснащення](renders/20_tooling_body_casting_section.png) |
-| ![Заглиблення під фарбу](renders/14a_logo_recess_unpainted.png) | ![Напис зі знаком-I (прев'ю фарби)](renders/14_logo_mark_two_colors.png) |
+| ![Заглиблення під фарбу](renders/14a_logo_recess_unpainted.png) | ![Логотип: знак над написом (прев'ю фарби)](renders/14_logo_mark_two_colors.png) |
+| ![Логотип на виробі поверх еталона брендбука](renders/39_logo_vs_brandbook.png) | ![Крок літер: брендбук і розсунуті до 1.2 мм пари](renders/38_logo_spacing_options.png) |
 | ![Знак NFC зверху](renders/24_detail_NFC_symbol_top.png) | ![NFC-мітка в кишені стелі (розріз)](renders/25_section_NFC_tag.png) |
 | ![Схована кришка ззаду: язичок](renders/26_lid_tab_back.png) | ![Задня грань: виїмка 15 × 5 з язичком](renders/27_notch_tab_from_below.png) |
 
@@ -28,7 +29,7 @@
 | Тримач девайса | Овальна кишеня (стадіон) 18.8 × 33.0 × 75.5 під овальний девайс, ухил 0.5°, без вставки; на дні — повстяна підкладка 2 мм на клеї; девайс виступає на **48 мм** (v3.7) |
 | Проріз-вітрина | 8 × 34 на фронті; кнопка і світлова смужка девайса — повністю над корпусом |
 | Низ | **Кришка схована в дні** (v3.7): стінки моноліту стоять на площині опори, низ кришки урівень з ними; язичок кришки — у виїмці 15 × 5 на задній грані |
-| Логотип | Напис STICKBOX (Montserrat Bold, великі літери 9 мм, ширина 78 мм), **літера I — фірмовий знак** (стік-i + хвиля над рядком); окремого знака немає (v3.2). Заглиблення 1.0 мм під заливку фарбою після виготовлення (прев'ю: STICK — RAL 7016, хвиля і BOX — бірюзовий); контури — плавні B-сплайни |
+| Логотип | **Основна версія (брендбук STICKBOX 1.1): фірмовий знак над написом** — знак 51.0 × 53.4 мм, під ним STICKBOX (Montserrat ExtraBold, великі літери 10 мм, ширина 77.6 мм); блок по центру фронту, z 14.5…80.8. Знак, літери, кольори й компонування — з брендбука: контур хвилі в межах 0.23 мм від еталона у 95 % точок (`renders/39_logo_vs_brandbook.png`). Під лиття лише тонкі пари літер розсунуто до бетонної перемички 1.2 мм (у брендбуку S–T і K–B торкаються; варіанти — `renders/38_logo_spacing_options.png`). Дебосинг 1.0 мм під фарбу: STICK і знак «i» — Brand Graphite #4B4D4B, BOX і хвиля — Brand Tiffany #24B6C2. До v3.8 знак був літерою I напису |
 | Кришка | Прямокутний лоток 108.2 × 77.7 × **14 мм** без фланця, зі шнуром-губкою Ø4 (прямокутна петля над виїмкою, відріз 338 мм, стиснення 27.5%, оцінка сили витягування 9–44 Н), без замків; язичок 13 мм (σ 2.8 МПа при 30 Н); перекіс без заклинювання до 12° (`docs/12` §9) |
 | NFC | Мітка Ø25 клеїться зсередини в кишеню стелі (над нею 6 мм бетону); знак NFC (крапка + 3 дуги, без напису) — на верху ліворуч-спереду від отвору, той самий дебосинг під фарбу; зчитування — тест Т22 |
 | Стійкість | Кут перекидання 40° з девайсом; бічна сила на верх девайса, що нахиляє виріб, — 2.2 Н (ρ 1700) … 2.5 Н (ρ 2000), перевірка Т7 (`docs/12` §9) |
@@ -41,8 +42,8 @@
 cad/                      параметрична модель (Python, CadQuery/OpenCASCADE)
   stickbox/params.py      ЄДИНЕ джерело розмірів, кожен параметр зі статусом і джерелом
   stickbox/parts.py       деталі виробу
-  stickbox/brand.py       напис і знак-I: трасування знака → плавні B-сплайни, розкладка напису → тіла дебосингу та маски фарб
-  fonts/                  Montserrat Bold (SIL OFL 1.1) для напису
+  stickbox/brand.py       логотип (знак над написом): трасування знака → плавні B-сплайни, розкладка напису → тіла дебосингу та маски фарб
+  fonts/                  Montserrat ExtraBold (SIL OFL 1.1) для напису (v3.8, як у брендбуку)
   stickbox/molds.py       оснащення (майстри, гільзи, Г-подібний сердечник, форма кришки, калібри)
   stickbox/analysis.py    перевірки: маси, перетини, зазори, товщини, ухили, піднутрення, прохідність стіка, стійкість
   stickbox/capacity_sim.py  фізична симуляція місткості (MuJoCo)
@@ -54,7 +55,7 @@ exports/cad/               **CAD-пакет (ZIP): STEP виробу (збірк
 exports/step|stl|3mf|glb  деталі виробу + збірка (STEP зі збіркою, назвами, кольорами)
 tooling/step|stl|3mf      оснащення T01–T10 (T02, T09 — розбірні каркаси з 2 половин), T13, T14, T17 (STL/3MF уже орієнтовані для друку)
 tooling/print/            столи для слайсера 256 × 256 (Bambu / Orca): P1–P5 — FDM PETG, R1–R2 — смола, README
-drawings/                 7 аркушів A3 (SVG) + зведений PDF (аркуш 07 — артворк напису зі знаком-I, схема фарбування)
+drawings/                 7 аркушів A3 (SVG) + зведений PDF (аркуш 07 — артворк логотипа, схема фарбування)
 renders/                  фотореалістичні рендери, розрізи, оснащення, варіанти CMF
 renders/video/            анімація виготовлення (MP4, 1280 × 720) — запис сторінки viewer/process.html
 reports/                  analysis.json, casting_verification.json, test_results.json, geometry_protocol.md, capacity_sim*.json, independent_audit.md
@@ -94,7 +95,7 @@ cd cad
 /opt/cadenv/bin/python render_prep.py      # GLB для рендерів (оснащення, розрізи, стіки)
 /opt/cadenv/bin/python make_viewer_glb.py  # модель для веб-переглядача viewer/ (і для анімації виготовлення)
 /opt/cadenv/bin/python make_tooling_plates.py  # столи для слайсера: tooling/print/*.3mf
-/opt/cadenv/bin/python make_cad_package.py     # CAD-пакет: exports/cad/STICKBOX_01_v3.7.1_CAD.zip
+/opt/cadenv/bin/python make_cad_package.py     # CAD-пакет: exports/cad/STICKBOX_01_v3.8_CAD.zip
 /opt/cadenv/bin/python -m stickbox.capacity_sim ../reports/capacity_sim.json   # симуляція (~12 хв)
 cd render && npm i three@0.160.0 && node render.js glb/shots.json ../../renders && node svg2pdf.js ../../drawings ../../drawings/STICKBOX_01_Monolith_drawings_A3.pdf
 cd .. && /opt/cadenv/bin/python run_tests.py   # віртуальне лиття + усі перевірки (~10 хв), код 1 при FAIL

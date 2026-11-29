@@ -105,11 +105,8 @@ def _zones_body(pts):
     from . import brand
     H = v(p.H) * K
     x, y, z = pts[:, 0], pts[:, 1], pts[:, 2]
-    li = brand.wordmark_layout()["info"]
-    (x0, x1), (y0, y1) = li["x_range"], li["y_range"]
-    zl = v(p.LOGO_Z)
-    logo = (y < (-v(p.D) / 2 + v(p.LOGO_DEPTH)) * K + 0.3) & (z > (zl + y0 - 1.5) * K) & (z < (zl + y1 + 1.5) * K) \
-        & (x > (x0 - 1.5) * K) & (x < (x1 + 1.5) * K)
+    # v3.8: рельєф логотипа — напис і знак над ним (brand.logo_block), у координатах майстра (масштаб K)
+    logo = (y < (-v(p.D) / 2 + v(p.LOGO_DEPTH)) * K + 0.3) & brand.in_logo(x / K, z / K, 1.5)
     nb = brand.nfc_symbol()["info"]["bounds"]
     nx, ny = v(p.NFC_X), v(p.NFC_Y)
     nfc = (z > H - v(p.LOGO_DEPTH) * K - 0.3) & (x > (nx + nb[0] - 1.5) * K) & (x < (nx + nb[2] + 1.5) * K) \

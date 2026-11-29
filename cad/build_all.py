@@ -46,15 +46,15 @@ def main():
     rlid = P.relief_lid() if RL else None
     rseal = P.relief_seal() if RL else None
     nn = lambda L: [x for x in L if x[1] is not None]
-    logo_s = P.logo_fill("GREY")   # STICK + стік-i знака → RAL 7016
-    logo_b = P.logo_fill("TEAL")   # BOX + хвиля знака → бірюзовий
+    logo_s = P.logo_fill("GREY")   # v3.8: STICK + знак «i» (стік + «крапка») → Brand Graphite #4B4D4B
+    logo_b = P.logo_fill("TEAL")   # v3.8: BOX + хвиля знака + знак NFC → Brand Tiffany #24B6C2
     dev = P.device()
     led, btn = P.device_controls()   # v2.7: світлова смужка і кнопка (довідково)
     nfc = P.nfc_tag() if v(p.NFC_ON) else None   # v3.3: NFC-мітка (покупна, довідково)
     prod = [("01_body_concrete", body, "body"), ("02_lid_concrete", lid, "lid"),
             ("03_seal_silicone_sponge_cord_D4_installed", oring, "oring"), ("04_felt_pad_device_pocket", felt, "liner"),
             ("05_relief_lid_concrete", rlid, "lid"), ("06_relief_seal_sponge_cord_D3_installed", rseal, "oring"),
-            ("07_paint_mask_GREY_RAL7016_STICK_and_mark_bar", logo_s, "liner"), ("08_paint_mask_TEAL_BOX_and_mark_swoosh", logo_b, "oring")]
+            ("07_paint_mask_GRAPHITE_4B4D4B_STICK_and_mark_i", logo_s, "liner"), ("08_paint_mask_TIFFANY_24B6C2_BOX_swoosh_NFC", logo_b, "oring")]
     prod = nn(prod)
     for name, sh, _ in prod:
         X.export_step(sh, f"{EXP}/step/{name}.step")

@@ -102,7 +102,7 @@ body.rec .prog { height: 6px; }
 <body>
 <div class="app">
   <main class="stage" id="stage" aria-label="Анімація виготовлення STICKBOX 01">
-    <div class="badge">STICKBOX 01 · виготовлення · v3.7.1</div>
+    <div class="badge">STICKBOX 01 · виготовлення · v3.8</div>
     <div class="cap" id="cap" aria-live="polite"><span class="num" id="capNum">1</span><div><b id="capTitle"></b><small id="capText"></small></div></div>
     <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
     <div class="loading" id="loading"><div>Завантаження моделі…<div class="bar"><i id="bar"></i></div></div></div>
@@ -110,7 +110,7 @@ body.rec .prog { height: 6px; }
   <aside class="panel">
     <header>
       <h1>Як виготовляють STICKBOX 01</h1>
-      <p>Від майстер-моделі до готового виробу: силіконові форми корпусу й кришки, сердечник, лиття бетону, розпалублення, доводка і збирання. Усі деталі — з CAD-моделей оснащення v3.7.1.</p>
+      <p>Від майстер-моделі до готового виробу: силіконові форми корпусу й кришки, сердечник, лиття бетону, розпалублення, доводка і збирання. Усі деталі — з CAD-моделей оснащення v3.8.</p>
     </header>
     <section aria-labelledby="l-play">
       <span class="label" id="l-play">Відтворення</span>
@@ -169,7 +169,7 @@ body.rec .prog { height: 6px; }
     [71.6, 'Силікон форми кришки', '≈0.33 л. Валик силікону сформує канавку для шнура.'],
     [76.2, 'Бетон у форму кришки', 'Форму перевертають; бетон без сердечника, відкрита грань — низ кришки.'],
     [84.2, 'Розпалублення кришки', 'Каркас розкривають; силікон пружний — валик виходить із канавки.'],
-    [89.0, 'Доводка', 'Шліфування низу на склі (P120 → P220), притуплення кромок, просочення, 2 шари лаку, фарба в заглиблення напису.'],
+    [89.0, 'Доводка', 'Шліфування низу на склі (P120 → P220), притуплення кромок, просочення, 2 шари лаку, фарба в заглиблення логотипа: знак і напис (Brand Graphite / Brand Tiffany).'],
     [93.0, 'Збирання', 'Шнур Ø4 (338 мм) — у канавку кришки, повсть — на дно кишені, кришка — язичком у виїмку.'],
     [100.6, 'STICKBOX 01 Monolith', 'Девайс — у тримач. Готово.'],
   ];
@@ -277,8 +277,8 @@ float vnoise(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
     oring: () => std('#1f9a83', '#167a68', 0.55, 0, true),
     felt: () => std('#3d3b38', '#2a2927', 1.0),
     nfc_tag: () => std('#eceae4', '#b87333', 0.45),
-    logo_stick: () => new THREE.MeshStandardMaterial({ color: lin('#383e42'), roughness: 0.8 }),
-    logo_box: () => new THREE.MeshStandardMaterial({ color: lin('#058b8c'), roughness: 0.8 }),
+    logo_stick: () => new THREE.MeshStandardMaterial({ color: lin('#4b4d4b'), roughness: 0.8 }),
+    logo_box: () => new THREE.MeshStandardMaterial({ color: lin('#24b6c2'), roughness: 0.8 }),
     device: () => std('#9a7050', '#5c4330', 0.32, 0.85, true),
     ctrl_led: () => new THREE.MeshStandardMaterial({ color: '#e9eef1', roughness: 0.35, emissive: new THREE.Color('#cfe6ff'), emissiveIntensity: 0.35 }),
     ctrl_btn: () => new THREE.MeshStandardMaterial({ color: lin('#2b2d30'), roughness: 0.5 }),

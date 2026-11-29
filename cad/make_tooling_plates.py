@@ -13,7 +13,7 @@ import trimesh
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SRC = os.path.join(ROOT, "tooling", "stl")
 OUT = os.path.join(ROOT, "tooling", "print")
-REV = "v3.7.1"
+REV = "v3.8"
 BED = 256.0          # стіл Bambu Lab X1 / P1 / A1
 MARGIN = 6.0         # від краю столу
 GAP = 10.0           # між деталями

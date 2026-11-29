@@ -21,7 +21,7 @@ from stickbox import params as p, casting_check as CC  # noqa: E402
 from stickbox.params import v  # noqa: E402
 
 d = p.derived()
-REV = "v3.7.1"
+REV = "v3.8"
 
 
 def checks(C, A, cap):

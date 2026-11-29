@@ -12,7 +12,7 @@ import zipfile
 import cadquery as cq
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-REV = "v3.7.1"
+REV = "v3.8"
 OUT = os.path.join(ROOT, "exports", "cad")
 ZIP = os.path.join(OUT, f"STICKBOX_01_{REV}_CAD.zip")
 
@@ -23,8 +23,8 @@ PRODUCT = [   # файл, що це, матеріал
     ("03_seal_silicone_sponge_cord_D4_installed", "Ущільнювач у канавці кришки (встановлений, стиснутий)", "шнур-губка силікон Ø4, покупний"),
     ("03b_seal_sponge_cord_D4_free_loop", "Ущільнювач — відріз 338 мм у вільному стані (петля)", "шнур-губка силікон Ø4, покупний"),
     ("04_felt_pad_device_pocket", "Повстяна підкладка на дно кишені девайса", "повсть 2 мм на клеї, покупна"),
-    ("07_paint_mask_GREY_RAL7016_STICK_and_mark_bar", "Фарба в заглибленнях напису: «STICK» і риска знака (сірий)", "фарба (тіло заливки)"),
-    ("08_paint_mask_TEAL_BOX_and_mark_swoosh", "Фарба в заглибленнях напису: «BOX», хвиля знака і знак NFC (бірюзовий)", "фарба (тіло заливки)"),
+    ("07_paint_mask_GRAPHITE_4B4D4B_STICK_and_mark_i", "Фарба в заглибленнях: «STICK» і знак «i» — стік і «крапка» (Brand Graphite #4B4D4B)", "фарба (тіло заливки)"),
+    ("08_paint_mask_TIFFANY_24B6C2_BOX_swoosh_NFC", "Фарба в заглибленнях: «BOX», хвиля знака і знак NFC на верху (Brand Tiffany #24B6C2)", "фарба (тіло заливки)"),
     ("90_ref_IQOS_ILUMA_ONE_envelope", "Довідково: габарит девайса IQOS ILUMA ONE (для посадки)", "—"),
     ("91_ref_NFC_tag_D25_purchased", "Довідково: NFC-мітка Ø25 (покупна, клеїться в кишеню стелі)", "—"),
 ]
@@ -110,7 +110,7 @@ def readme(prod_rows, tool_rows, ref_rows, names):
           "креслення, перевірки), змінюють `params.py` у параметричній моделі.", "",
           "## Параметрична модель (04_parametric_source)", "",
           "Python 3.13, CadQuery 2.8 (OpenCASCADE 7.9), numpy, scipy, shapely, trimesh, matplotlib; для симуляції місткості — "
-          "MuJoCo. Шрифт напису — Montserrat Bold (SIL OFL 1.1, ліцензія поруч у `fonts/`).", "",
+          "MuJoCo. Шрифт напису — Montserrat ExtraBold (SIL OFL 1.1, ліцензія поруч у `fonts/`).", "",
           "```", "cd cad",
           "python build_all.py        # STEP/STL/3MF виробу й оснащення + аналіз",
           "python make_drawings.py    # креслення (SVG)",

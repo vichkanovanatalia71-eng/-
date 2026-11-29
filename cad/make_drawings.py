@@ -48,7 +48,7 @@ mass_lid = AN.get("mass", {}).get("lid", {}).get("mass_kg")
 # Аркуш 1 — корпус: види
 # ======================================================================
 S = DR.Sheet("Корпус", "Деталь 01 — Корпус монолітний (загальні види)", "декоративний бетон / GFRC-премікс",
-             "1:1", 1, NS, notes=GENERAL + ["Напис STICKBOX, літера I — фірмовий знак (стік-i + хвиля): дебосинг " + f"{v(p.LOGO_DEPTH)}" + " мм. Фарбування після виготовлення: STICK (з I) — RAL 7016 (темно-сірий), хвиля і BOX — бірюзовий (RAL 5018 / еталон бренду).", "Напис — Montserrat Bold, великі літери " + f"{v(p.LOGO_CAP_H)}" + " мм, центр на висоті " + f"{v(p.LOGO_Z):.0f}" + ", ширина " + f"{BR0.wordmark_layout()['info']['width_mm']:.1f}" + "; окремого знака немає (v3.2); перемички між елементами ≥1.2 мм. " + (f"Виїмка для пальця на задній грані {v(p.RECESS_W):.0f} × {v(p.HOOK_H):.0f} мм над фланцем кришки, кути R{P.recess_r():.1f}, кромки R≈1 (вручну)." if v(p.FULL_LID_ON) else "Виїмка 30 × " + f"{P.d['recess_top']:.1f}" + ", кути R7, кромки R1.5 (вручну).")], mass=(f"Маса ≈ {mass_body:.2f} кг (ρ 2000)" if mass_body else None))
+             "1:1", 1, NS, notes=GENERAL + ["Логотип — основна версія (брендбук 1.1): фірмовий знак над написом STICKBOX; дебосинг " + f"{v(p.LOGO_DEPTH)}" + " мм. Фарбування після виготовлення: STICK і знак «i» — " + f"{p.LOGO_COLOR_STICK[0]} {p.LOGO_COLOR_STICK[1]}" + ", BOX і хвиля — " + f"{p.LOGO_COLOR_BOX[0]} {p.LOGO_COLOR_BOX[1]}" + ".", "Напис — Montserrat ExtraBold (як у брендбуку), великі літери " + f"{v(p.LOGO_CAP_H)}" + " мм, ширина " + f"{BR0.logo_block()['word_w']:.1f}" + "; знак " + f"{BR0.logo_block()['mark_w']:.1f} × {BR0.logo_block()['mark_h']:.1f}" + " над написом; блок z " + f"{BR0.logo_block()['z'][0]:.0f}…{BR0.logo_block()['z'][1]:.0f}" + " (аркуш 7); перемички між елементами ≥1.2 мм (тонкі пари літер розсунуто до 1.2). " + (f"Виїмка для пальця на задній грані {v(p.RECESS_W):.0f} × {v(p.HOOK_H):.0f} мм над фланцем кришки, кути R{P.recess_r():.1f}, кромки R≈1 (вручну)." if v(p.FULL_LID_ON) else "Виїмка 30 × " + f"{P.d['recess_top']:.1f}" + ", кути R7, кромки R1.5 (вручну).")], mass=(f"Маса ≈ {mass_body:.2f} кг (ρ 2000)" if mass_body else None))
 V = S.view(body, "front", (100, 145), 1.0, label="ФРОНТАЛЬНИЙ ВИГЛЯД")
 V.dim((-60, -45, 0), (60, -45, 0), "h", off=-16)
 V.dim((-60, -45, 0), (-60, -45, H), "v", off=-10)
@@ -552,28 +552,32 @@ open(f"{OUT}/06_tooling_casting_scheme.svg", "w").write(S.svg())
 print("sheet 6")
 
 # ======================================================================
-# Аркуш 7 — напис STICKBOX зі знаком-I: артворк дебосингу та схема фарбування (v3.2)
+# Аркуш 7 — логотип STICKBOX, основна версія (брендбук 1.1): знак над написом; артворк дебосингу та схема фарбування (v3.8)
 # ======================================================================
 BR = BR0
 from shapely import affinity as _aff
 from shapely.ops import unary_union as _uu, nearest_points as _np
 LW = BR.wordmark_layout()
 wm = LW["letters"]
-swo = LW["swoosh"]
-mk = LW["mark"]
-S = DR.Sheet("Логотип", "Напис STICKBOX зі знаком-I, знак NFC: артворк дебосингу, схема фарбування", "дебосинг у корпусі 01; фарба для бетону",
-             "2:1 (1:1)", 7, NS, notes=[
-                 f"1. Напис врізаний у фронтальну грань на {v(p.LOGO_DEPTH)} мм, стінки кишень 90° до грані (знімаються еластичною формою). "
-                 "Окремого знака над написом немає (v3.2).",
-                 f"2. Літера I — фірмовий знак: стік і «крапка» на висоту великих літер ({v(p.LOGO_CAP_H)} мм), хвиля над рядком.",
-                 f"3. Перемички бетону: хвиля / стік ≥{v(p.LOGO_I_WEB)}, стік / «крапка» {v(p.LOGO_I_CAP_GAP)}, між літерами ≥{LW['info']['min_letter_gap_mm']} мм. "
+LB = BR.logo_block()
+MKP = BR.mark_polygons() if v(p.MARK_ON) else None          # знак, центр у (0, 0), уже скруглений
+CG_, CT_ = p.LOGO_COLOR_STICK, p.LOGO_COLOR_BOX
+S = DR.Sheet("Логотип", "Логотип і знак NFC — артворк дебосингу, фарбування",
+             "дебосинг у корпусі 01; фарба для бетону", "1.5:1 (1:1)", 7, NS, notes=[
+                 f"1. Логотип врізаний у фронтальну грань на {v(p.LOGO_DEPTH)} мм, стінки кишень 90° до грані (знімаються еластичною формою).",
+                 "2. Основна версія логотипа (брендбук STICKBOX 1.1): знак над написом, у написі звичайна I. Пропорції як у брендбуку: "
+                 f"знак {v(p.MARK_H) / v(p.LOGO_CAP_H):.2f} висоти великих літер, проміжок {LB.get('gap', 0):.1f} мм, зсув знака праворуч {v(p.MARK_X):.1f} мм; "
+                 f"контур хвилі ≤{BR.mark_fidelity()['dev_p95_mm']} мм від еталона (95 % точок).",
+                 f"3. Перемички бетону: хвиля / стік ≥{v(p.MARK_WEB)} (факт {LB.get('web_min_mm', 0):.1f}), стік / «крапка» {LB.get('cap_gap_mm', 0):.1f}, "
+                 f"між літерами ≥{LW['info']['min_letter_gap_mm']} мм (у брендбуку S–T і K–B торкаються — тонкі пари розсунуто, напис +{sum(LW['info'].get('pair_opened_mm') or [0]):.1f} мм). "
                  f"Кінчики хвилі R{v(p.MARK_TIP_R)}, гачок R{v(p.MARK_HOOK_R)}, кути стіка R{v(p.MARK_BAR_R)}.",
-                 "4. Montserrat Bold (OFL). Знак — з растрового логотипа замовника, плавні B-сплайни; оригінальний вектор бренду — замінити.",
-                 "5. Фарбування — після першого шару просочення; надлишки знімати врівень з гранню (техкарта 05, §6). Фарба — не металік.",
+                 "4. Напис — Montserrat ExtraBold (OFL), трекінг брендбука. Знак — трасування основної версії брендбука, плавні B-сплайни; за наявності векторного оригіналу — звірити.",
+                 f"5. Фарба: STICK і знак «i» — {CG_[0]} {CG_[1]}; BOX, хвиля і знак NFC — {CT_[0]} {CT_[1]} (підібрати фарбу для бетону за еталоном). "
+                 "Фарбувати після першого шару просочення; надлишки — врівень з гранню (техкарта 05). Фарба — не металік.",
                  *([f"6. Знак NFC на верхній грані (той самий дебосинг {v(p.LOGO_DEPTH)} мм); під ним зсередини — мітка Ø{v(p.NFC_TAG_D):.0f} у кишені стелі, бетону над міткою {v(p.NFC_COVER):.0f} мм."] if v(p.NFC_ON) else [])])
-V = DR.View(S, "front", (135, 200), 2.0)
+V = DR.View(S, "front", (135, 200), 1.5)
 Y0 = -v(p.D) / 2
-GREY, TEAL = "#383E42", "#058B8C"
+GREY, TEAL = CG_[1], CT_[1]
 
 
 def _fill(geom, color, dx=0.0, dz=0.0):
@@ -587,35 +591,40 @@ def _fill(geom, color, dx=0.0, dz=0.0):
 
 
 zl = v(p.LOGO_Z)
+Ch = v(p.LOGO_CAP_H)
 for i, (ch, g) in enumerate(wm):
     _fill(g, GREY if i < 5 else TEAL, 0, zl)
-if swo is not None:
-    _fill(swo, TEAL, 0, zl)
+mx, mz = v(p.MARK_X), v(p.MARK_Z)
+if MKP:
+    _fill(MKP["swoosh"], TEAL, mx, mz)
+    _fill(MKP["stem"], GREY, mx, mz)
+    _fill(MKP["cap"], GREY, mx, mz)
 # контекст: низ грані, межі пласкої частини фронту (далі — R вертикальних ребер)
 xf = v(p.W) / 2 - v(p.R_V)
 S.line(V.P((-xf, Y0, 0)), V.P((xf, Y0, 0)), "v")
-V.center_v((0, Y0, zl), 14); V.center_h((0, Y0, zl), 44)
-allg = _uu([g for _, g in wm] + ([swo] if swo is not None else []))
-ab = allg.bounds
-Ch = v(p.LOGO_CAP_H)
-V.dim((ab[0], Y0, zl + ab[1]), (ab[2], Y0, zl + ab[1]), "h", off=-12, txt=f"{ab[2] - ab[0]:.1f}")
-V.dim((ab[2], Y0, zl - Ch / 2), (ab[2], Y0, zl + Ch / 2), "v", off=6, txt=f"{Ch:.1f}")
-V.dim((ab[0], Y0, 0), (ab[0], Y0, zl), "v", off=-12, txt=f"{zl:.0f}")
+V.center_v((0, Y0, zl), 12); V.center_h((0, Y0, zl), 40)
+wx0, wx1, wz0, wz1 = LB["word"]
+V.dim((wx0, Y0, wz0), (wx1, Y0, wz0), "h", off=-10, txt=f"{wx1 - wx0:.1f}")
+V.dim((wx1, Y0, zl - Ch / 2), (wx1, Y0, zl + Ch / 2), "v", off=6, txt=f"{Ch:.1f}")
+V.dim((wx0, Y0, 0), (wx0, Y0, zl - Ch / 2), "v", off=-8, txt=f"{zl - Ch / 2:.1f}")
 gaps = [ga.distance(gb) for (_, ga), (_, gb) in zip(wm, wm[1:])]
-if mk:
-    st, cp = mk["stem"][0], mk["cap"][0]
+if MKP:
+    mx0, mx1, mz0, mz1 = LB["mark"]
+    V.dim((mx0, Y0, mz0), (mx0, Y0, mz1), "v", off=-14, txt=f"{mz1 - mz0:.1f}")
+    V.dim((wx1, Y0, zl + Ch / 2), (wx1, Y0, mz0), "v", off=6, txt=f"{mz0 - zl - Ch / 2:.1f}")
+    V.dim((wx1, Y0, 0), (wx1, Y0, mz1), "v", off=18, txt=f"{mz1:.1f}")
+    V.dim((mx0, Y0, mz1), (mx1, Y0, mz1), "h", off=8, txt=f"{mx1 - mx0:.1f}")
+    st, cp, swo = [_aff.translate(MKP[k_], mx, mz) for k_ in ("stem", "cap", "swoosh")]
     bars = _uu([st, cp])
-    mb = _uu([bars, swo]).bounds
-    V.dim((ab[2], Y0, zl - Ch / 2), (ab[2], Y0, zl + mb[3]), "v", off=16, txt=f"{mb[3] + Ch / 2:.1f}")   # до верху хвилі
     a_, b_ = _np(swo, st); mid = ((a_.x + b_.x) / 2, (a_.y + b_.y) / 2)
-    V.leader((mid[0], Y0, zl + mid[1]), -10, -46, f"перемичка хвиля / стік {swo.distance(bars):.1f}")
+    V.leader((mid[0], Y0, mid[1]), -30, -20, f"перемичка хвиля / стік {swo.distance(bars):.1f}")
     a_, b_ = _np(st, cp); mid = ((a_.x + b_.x) / 2, (a_.y + b_.y) / 2)
-    V.leader((mid[0], Y0, zl + mid[1]), 10, -58, f"щілина стік / «крапка» {st.distance(cp):.1f}")
+    V.leader((mid[0], Y0, mid[1]), 34, -12, f"щілина стік / «крапка» {st.distance(cp):.1f}")
     tip = max(swo.exterior.coords, key=lambda q: q[0] + q[1])
-    V.leader((tip[0], Y0, zl + tip[1]), 40, -34, f"кінчики хвилі R{v(p.MARK_TIP_R)}")
+    V.leader((tip[0], Y0, tip[1]), 26, -10, f"кінчики хвилі R{v(p.MARK_TIP_R)}")
 kb = wm[4][1].distance(wm[5][1])
 kx = (wm[4][1].bounds[2] + wm[5][1].bounds[0]) / 2
-V.leader((kx, Y0, zl - Ch / 2 + 1.0), 24, 30, f"межа кольорів K|B: {kb:.1f} (мін. між літерами {min(gaps):.1f})")
+V.leader((kx, Y0, zl - Ch / 2 + 1.0), 22, 24, f"межа кольорів K|B {kb:.1f}")
 # 1:1 вид цілої грані
 VF = S.view(body, "front", (330, 152), 1.0, hidden=False, label="ФРОНТ 1:1 (розташування)", label_dy=10)
 # v3.3: знак NFC (верхня грань) і розріз кишені мітки
@@ -667,11 +676,11 @@ if v(p.NFC_ON):
     VG.dim((nx_ - 6, ny_, ND["z_ceil"]), (nx_ - 6, ny_, ND["z_top"]), "v", off=0, txt=f"{ND['depth']:.1f}")
     VG.leader((nx_ + 3, ny_, ND["z_top"] - v(p.NFC_TAG_T) / 2), 20, 14, f"мітка Ø{v(p.NFC_TAG_D):.0f} (клей)", size=2.4)
 # таблиця фарб
-ag = sum(g.area for _, g in wm[:5]) + nfc_t
-at = sum(g.area for _, g in wm[5:]) + (swo.area if swo is not None else 0.0) + nfc_w
+ag = sum(g.area for _, g in wm[:5]) + nfc_t + ((MKP["stem"].area + MKP["cap"].area) if MKP else 0.0)
+at = sum(g.area for _, g in wm[5:]) + (MKP["swoosh"].area if MKP else 0.0) + nfc_w
 dep = v(p.LOGO_DEPTH)
-rows7 = [("RAL 7016 темно-сірий", "S T + стік-I + C K" + (" + «NFC»" if (v(p.NFC_ON) and v(p.NFC_TEXT_ON)) else ""), f"{ag:.0f}", f"{ag * dep / 1000:.2f}"),
-         ("Бірюзовий RAL 5018 / еталон", "хвиля + B O X" + (" + дуги NFC" if v(p.NFC_ON) else ""), f"{at:.0f}", f"{at * dep / 1000:.2f}"),
+rows7 = [(f"{CG_[0]} {CG_[1]}", "S T I C K + знак «i»" + (" + «NFC»" if (v(p.NFC_ON) and v(p.NFC_TEXT_ON)) else ""), f"{ag:.0f}", f"{ag * dep / 1000:.2f}"),
+         (f"{CT_[0]} {CT_[1]}", "B O X + хвиля знака" + (" + дуги NFC" if v(p.NFC_ON) else ""), f"{at:.0f}", f"{at * dep / 1000:.2f}"),
          ("Разом", "маски 07 / 08 у exports/", f"{ag + at:.0f}", f"{(ag + at) * dep / 1000:.2f}")]
 DR.table(S, 236, 186, ["Колір", "Елементи", "Площа, мм²", "Об'єм, мл"], rows7, [44, 56, 22, 22], size=2.6)
 open(f"{OUT}/07_logo_artwork_paint.svg", "w").write(S.svg())

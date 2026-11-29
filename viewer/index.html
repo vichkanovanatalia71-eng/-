@@ -112,7 +112,7 @@ dd { margin: 0; font-family: var(--font-mono); font-size: 12px; font-variant-num
 
 <div class="app">
   <div class="stage" id="stage">
-    <div class="badge">ревізія v3.7.1 · розміри в мм · модель з CAD</div>
+    <div class="badge">ревізія v3.8 · розміри в мм · модель з CAD</div>
     <div class="loading" id="loading"><div>Завантаження моделі…<div class="bar"><i id="bar"></i></div></div></div>
     <div class="hint" id="hint">Перетягніть — обертати · колесо або два пальці — масштаб · права кнопка — зсув</div>
   </div>
@@ -161,7 +161,7 @@ dd { margin: 0; font-family: var(--font-mono); font-size: 12px; font-variant-num
       <label class="toggle"><span>Стіки всередині<small>80 шт., фізична симуляція (без нахилу, зі струшуванням)</small></span><input type="checkbox" id="tSticks" checked></label>
       <label class="toggle"><span>Девайс ILUMA ONE<small>Довідково, 121.6 × 30.6 × 16.4; кнопка і світлова смужка — над корпусом, біля торця зі стіком</small></span><input type="checkbox" id="tDevice" checked></label>
       <label class="toggle"><span>Повстяна підкладка кишені<small>М'яка, 2 мм, на клеї — під девайсом</small></span><input type="checkbox" id="tLiner" checked></label>
-      <label class="toggle"><span>Заливка логотипа фарбою<small>Напис STICKBOX, літера I — фірмовий знак; заглиблення 1.0 мм під вашу фарбу. Прев'ю: STICK — темно-сірий, хвиля і BOX — бірюзовий</small></span><input type="checkbox" id="tLogo"></label>
+      <label class="toggle"><span>Заливка логотипа фарбою<small>Основна версія логотипа (брендбук 1.1): фірмовий знак над написом STICKBOX; заглиблення 1.0 мм під вашу фарбу. Прев'ю: STICK і знак «i» — Brand Graphite, хвиля і BOX — Brand Tiffany</small></span><input type="checkbox" id="tLogo"></label>
       <label class="toggle"><span>Ущільнювач кришки<small>Шнур із силіконової губки Ø4</small></span><input type="checkbox" id="tSeal" checked></label>
       <label class="toggle"><span>Розібрати на деталі</span><input type="checkbox" id="tExplode"></label>
     </section>
@@ -321,8 +321,8 @@ vec2 speck(vec3 p, float s){ vec3 q=p/s; vec3 i=floor(q); float b=9.0; float id=
     rlid: null,
     rseal: null,
     // фарба: кольори бренду задані в sRGB → у лінійний простір (інакше r147 показує їх блідими); матова акрилова фарба
-    logo_stick: new THREE.MeshStandardMaterial({ color: new THREE.Color('#383e42').convertSRGBToLinear(), roughness: 0.8 }),
-    logo_box: new THREE.MeshStandardMaterial({ color: new THREE.Color('#058b8c').convertSRGBToLinear(), roughness: 0.8 }),
+    logo_stick: new THREE.MeshStandardMaterial({ color: new THREE.Color('#4b4d4b').convertSRGBToLinear(), roughness: 0.8 }),
+    logo_box: new THREE.MeshStandardMaterial({ color: new THREE.Color('#24b6c2').convertSRGBToLinear(), roughness: 0.8 }),
     device: flatCut(new THREE.MeshPhysicalMaterial({ color: '#9a7050', metalness: 0.85, roughness: 0.32, clearcoat: 0.3 }), '#5c4330'),
     ctrl_led: new THREE.MeshStandardMaterial({ color: '#e9eef1', roughness: 0.35, emissive: new THREE.Color('#cfe6ff'), emissiveIntensity: 0.35 }),
     ctrl_btn: new THREE.MeshStandardMaterial({ color: new THREE.Color('#2b2d30').convertSRGBToLinear(), roughness: 0.5 }),

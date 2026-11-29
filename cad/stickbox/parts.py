@@ -1105,11 +1105,12 @@ def relief_seal():
 
 
 def logo_fill(which="STICK"):
-    """Об'єм дебосингу окремих частин логотипа (під фарбу): STICK (з v3.2 I = стік і «крапка» знака) — RAL 7016;
-    BOX + хвиля знака — бірюзовий. which: STICK | BOX | MARK_SWOOSH | MARK_BAR | GREY | TEAL."""
+    """Об'єм дебосингу окремих частин логотипа (під фарбу). v3.8 (основна версія брендбука 1.1): GREY = STICK + знак «i»
+    (стік і «крапка») — Brand Graphite #4B4D4B; TEAL = BOX + хвиля знака (+ знак NFC) — Brand Tiffany #24B6C2.
+    which: STICK | BOX | MARK_SWOOSH | MARK_BAR | GREY | TEAL."""
     if which.startswith("MARK") or which in ("GREY", "TEAL"):
         from . import brand
-        if v(p.MARK_ON):   # окремий знак над написом (до v3.2)
+        if v(p.MARK_ON):   # окремий знак над написом (до v3.2 і з v3.8 — основна версія логотипа)
             ms = brand.mark_solids()
             bar, sw = [ms["stem"], ms["cap"]], [ms["swoosh"]]
         else:              # v3.2: знак — літера I напису; стік і «крапка» вже в групі STICK

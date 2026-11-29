@@ -1,7 +1,7 @@
 """Файл для друку (SLA / FDM): лише корпус і кришка, поруч на столі, без девайса, шнура, масок фарби й NFC-мітки.
 
 Запуск: python make_print_file.py
-Результат (exports/print/): STICKBOX_01_v3.7_body_lid.3mf (2 окремі об'єкти), .stl (обидві деталі), .step.
+Результат (exports/print/): STICKBOX_01_v3.8_body_lid.3mf (2 окремі об'єкти), .stl (обидві деталі), .step.
 Заглиблення напису й знака NFC лишаються на корпусі (це геометрія виробу); фарбують їх після друку.
 """
 import os
@@ -13,7 +13,7 @@ from cadquery import Vector
 from stickbox import params as p, parts as P
 from stickbox import export as X
 
-REV = "v3.7"
+REV = "v3.8"
 OUT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "exports", "print"))
 GAP = 15.0   # відстань між деталями на столі, мм
 

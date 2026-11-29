@@ -111,7 +111,8 @@ def where(cx, cy, cz):
         return "виїмка язичка кришки (задня грань)"
     if abs(cx - d["pocket_cx"]) < d["pocket_x"] / 2 + 3 and abs(cy - d["pocket_cy"]) < d["pocket_y"] / 2 + 3 and cz > d["pocket_floor"] - 2:
         return "кишеня девайса"
-    if cy < -v(p.D) / 2 + 3 and 20 < cz < 80:
+    from . import brand as _br
+    if cy < -v(p.D) / 2 + 3 and _br.in_logo(cx, cz, 2.0):
         return "напис STICKBOX (фронт)"
     if cz > H - 3:
         return "верхня грань (знак NFC / кромки)"
@@ -679,7 +680,8 @@ def run(write_to=None, verbose=True):
     R["demold_body"] = demold(fm, {"T15": np.array([0, 0, 1.0]), "T07": np.array([0, 0, -1.0]), "T05": np.array([0, 0, -1.0])}); log("demold")
     # напис на вертикальній фронтальній стінці: після розкриття каркаса силікон відгортають від фронту (−y)
     m_, c_, n_, a_, lab_, _ = fm
-    lg = np.where((lab_ == "T15") & (c_[:, 1] / K < -v(p.D) / 2 + 3) & (c_[:, 2] / K > 20) & (c_[:, 2] / K < 80))[0]
+    from . import brand as _br
+    lg = np.where((lab_ == "T15") & (c_[:, 1] / K < -v(p.D) / 2 + 3) & _br.in_logo(c_[:, 0] / K, c_[:, 2] / K, 2.0))[0]
     hit = m_.ray.intersects_any(c_[lg] + n_[lg] * 0.03, np.tile([0, -1.0, 0], (len(lg), 1)))
     R["demold_body"]["T15_front_peel"] = dict(faces=int(len(lg)), area_mm2=round(float(a_[lg].sum()) / K ** 2, 1),
                                               blocked_area_mm2=round(float(a_[lg][hit].sum()) / K ** 2, 3))

@@ -18,7 +18,8 @@ from shapely.ops import unary_union
 from . import params as p
 from .params import v
 
-DATA = json.load(open(os.path.join(os.path.dirname(__file__), "data", "brand_mark.json")))
+# v3.8: трасування знака з основної версії брендбука 1.1 (brand_logo_v38.json); до v3.8 — brand_mark.json
+DATA = json.load(open(os.path.join(os.path.dirname(__file__), "data", p.MARK_DATA)))
 
 
 def _px_polys():
@@ -125,7 +126,9 @@ def _mark_canon():
     k = cs["slope_dy_dx"]
     a = ((x0 - 400 - cx) * s, (cy - (y0 + k * -400)) * s)
     b = ((x0 + 400 - cx) * s, (cy - (y0 + k * 400)) * s)
-    web = v(p.MARK_WEB)
+    # v3.8: перемичка задається в мм готового знака → у канонічному масштабі ділиться на його масштаб (MARK_H / 40);
+    # раніше 1.2 канонічних ставало 1.6–1.8 мм на виробі, і хвиля відводилась від стіка більше, ніж потрібно
+    web = v(p.MARK_WEB) / (v(p.MARK_H) / MARK_CANON_H) if v(p.MARK_ON) else v(p.MARK_WEB)
     step = 0.1
     rs = _resample_open(np.array(sw_mm.exterior.coords), step)[:-1]
     turn = _turn_deg(rs, int(1.0 / step))
@@ -156,10 +159,21 @@ def _mark_canon():
         info.append(dict(len_mm=round(L, 1), ctrl=nc, max_dev_from_trace_mm=round(dev, 3), pushed=local))
         pts.append(Q[:-1])
     fair = Polygon(np.vstack(pts)).buffer(0)
+    # v3.8: де хвиля ближче до стіка/«крапки», ніж перемичка, — плавно відвести контур (гаусова огинаюча), а не різати
+    # прямою сходинкою; початок кільця — у точці, найдальшій від стіка (огинаюча не розривається на шві)
+    R0 = np.array(orient(fair, 1.0).exterior.coords)[:-1]
+    dist0 = np.array([bar_mm.distance(Point(*q)) for q in R0])
+    push = 0.0
+    if dist0.min() < web + 0.02:
+        R0 = np.roll(R0, -int(np.argmax(dist0)), axis=0)
+        Rr = _resample_open(np.vstack([R0, R0[:1]]), 0.05)
+        R1 = _push_clear(Rr, bar_mm, web + 0.05, sigma=7.0, iters=8)   # широка огинаюча — відвід непомітний
+        push = float(np.sqrt(((R1 - Rr) ** 2).sum(1)).max())
+        fair = Polygon(R1).buffer(0)
     swoosh = fair.difference(bar_mm.buffer(web, join_style=2))
     if swoosh.geom_type == "MultiPolygon":
         swoosh = max(swoosh.geoms, key=lambda g: g.area)
-    return dict(swoosh=swoosh, bar=bar_mm, split=(a, b), runs=info)
+    return dict(swoosh=swoosh, bar=bar_mm, split=(a, b), runs=info, push=push)
 
 
 def _mark_bounds_canon():
@@ -204,6 +218,7 @@ def _mark_geom(scale, dx=0.0, dy=0.0, web=None, cap_gap=None):
     T = lambda g: orient(affinity.translate(g, dx, dy), 1.0)
     FAIR_INFO.clear()
     FAIR_INFO.update(runs=C["runs"], web_min_mm=round(swoosh.distance(bars), 3), cap_gap_mm=round(stem.distance(cap), 3),
+                     web_push_mm=round(C.get("push", 0.0) * scale, 3),
                      scale=round(scale, 4), swoosh_shift_mm=round(float(np.hypot(*shift)), 3),
                      trace_max_dev_mm=max(i["max_dev_from_trace_mm"] for i in C["runs"]))
     rb = v(p.MARK_BAR_R)
@@ -219,6 +234,23 @@ def mark_polygons(height=None):
     g = _mark_geom(float(height or v(p.MARK_H)) / MARK_CANON_H)
     return {k: _rounded(pg, fr) for k, (pg, fr) in g.items()}
 
+
+
+@lru_cache(maxsize=1)
+def mark_fidelity():
+    """v3.8: наскільки знак на виробі збігається з трасуванням еталона (у мм виробу): природний проміжок хвиля ↔ стік
+    в еталоні, відхилення контуру хвилі від трасування (макс. — на кінчиках R, p95 / медіана — решта контуру)."""
+    from shapely.geometry import Point
+    sw, bar = _px_polys()
+    ab = unary_union([sw, bar]).bounds
+    k = v(p.MARK_H) / (ab[3] - ab[1])                      # мм виробу на 1 px еталона
+    cx, cy = (ab[0] + ab[2]) / 2, (ab[1] + ab[3]) / 2
+    fin = mark_polygons()["swoosh"]
+    fpx = Polygon([(x / k + cx, cy - z / k) for x, z in fin.exterior.coords])
+    dev = np.array([fpx.exterior.distance(Point(*q)) for q in sw.exterior.coords]) * k
+    return dict(mm_per_px=round(k, 4), natural_web_mm=round(sw.distance(bar) * k, 2),
+                dev_max_mm=round(float(dev.max()), 2), dev_p95_mm=round(float(np.percentile(dev, 95)), 2),
+                dev_median_mm=round(float(np.median(dev)), 2))
 
 # ---------------- полігон → грань OCC з гладкими ребрами ----------------
 def _ring_runs(ring, corner_deg):
@@ -386,6 +418,19 @@ def wordmark_layout():
     Ch = v(p.LOGO_CAP_H)
     letters, k = _glyph_polys(p.LOGO_TEXT, p.LOGO_FONT, Ch, v(p.LOGO_TRACK))
     info = {}
+    opened = []
+    gmin = v(p.LOGO_PAIR_MIN)
+    if gmin > 0:   # v3.8: розсунути лише пари, де бетонна перемичка тонша за LOGO_PAIR_MIN (решта — як у брендбуку)
+        for i in range(1, len(letters)):
+            add = 0.0
+            for _ in range(6):
+                dgap = gmin - letters[i - 1][1].distance(letters[i][1])
+                if dgap <= 1e-3:
+                    break
+                letters = letters[:i] + [(ch, affinity.translate(g, dgap + 0.002, 0)) for ch, g in letters[i:]]
+                add += dgap + 0.002
+            opened.append(round(add, 2))
+    info["pair_opened_mm"] = opened
     mark = None
     if v(p.LOGO_I_MARK) and "I" in p.LOGO_TEXT:
         iI = p.LOGO_TEXT.index("I")
@@ -427,6 +472,38 @@ def wordmark_layout():
 def wordmark_polygons():
     """[(літера, полігон)] у мм (центр напису в 0); при LOGO_I_MARK літера I = стік + «крапка» знака."""
     return wordmark_layout()["letters"]
+
+
+@lru_cache(maxsize=1)
+def logo_block():
+    """v3.8: логотип на фронті — основна версія брендбука 1.1 (знак над написом). Межі в координатах фронту (x, z),
+    розміри й пропорції (для перевірок, креслень і звіту). Повертає dict(word, mark, x, z, ...); mark = None без знака."""
+    zl, Ch = v(p.LOGO_Z), v(p.LOGO_CAP_H)
+    wb = unary_union([g for _, g in wordmark_layout()["letters"]]).bounds
+    word = (wb[0], wb[2], zl + wb[1], zl + wb[3])
+    out = dict(word=word, word_w=wb[2] - wb[0], cap=Ch, baseline=zl - Ch / 2, mark=None)
+    boxes = [word]
+    if v(p.MARK_ON):
+        mb = unary_union(list(mark_polygons().values())).bounds
+        mx, mz = v(p.MARK_X), v(p.MARK_Z)
+        mark = (mx + mb[0], mx + mb[2], mz + mb[1], mz + mb[3])
+        W = wb[2] - wb[0]
+        out.update(mark=mark, mark_w=mb[2] - mb[0], mark_h=mb[3] - mb[1], gap=mark[2] - (zl + Ch / 2),
+                   mark_h_to_word_w=(mb[3] - mb[1]) / W, gap_to_word_w=(mark[2] - (zl + Ch / 2)) / W,
+                   mark_dx_to_word_w=((mark[0] + mark[1]) / 2 - (word[0] + word[1]) / 2) / W,
+                   web_min_mm=FAIR_INFO.get("web_min_mm"), cap_gap_mm=FAIR_INFO.get("cap_gap_mm"))
+        boxes.append(mark)
+    out["x"] = (min(b[0] for b in boxes), max(b[1] for b in boxes))
+    out["z"] = (min(b[2] for b in boxes), max(b[3] for b in boxes))
+    return out
+
+
+def in_logo(x, z, pad=1.0):
+    """Точка фронту (x, z) у межах блока логотипа (напис або знак) з запасом pad, мм. Працює і з масивами numpy."""
+    L = logo_block()
+    inb = lambda b: (x > b[0] - pad) & (x < b[1] + pad) & (z > b[2] - pad) & (z < b[3] + pad)
+    r = inb(L["word"])
+    return (r | inb(L["mark"])) if L["mark"] else r
 
 
 def wordmark_swoosh():

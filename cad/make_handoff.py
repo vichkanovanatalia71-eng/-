@@ -1,7 +1,7 @@
 """Пакет для виробника силіконових форм: ТЗ (PDF) + оснащення (STEP/STL/3MF) + довідкові файли → ZIP.
 
 Запуск: python make_handoff.py   (після build_all.py, make_drawings.py і рендерів)
-Результат: handoff/STICKBOX_01_v3.7.1_molds_handoff.zip і handoff/00_TZ_silicone_molds_v3.7.1.pdf
+Результат: handoff/STICKBOX_01_v3.8_molds_handoff.zip і handoff/00_TZ_silicone_molds_v3.8.pdf
 """
 import os
 import sys
@@ -11,7 +11,7 @@ import markdown
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 OUT = os.path.join(ROOT, "handoff")
-REV = "v3.7.1"
+REV = "v3.8"
 ZIP = os.path.join(OUT, f"STICKBOX_01_{REV}_molds_handoff.zip")
 PDF = os.path.join(OUT, f"00_TZ_silicone_molds_{REV}.pdf")
 PDF_FRAME = os.path.join(OUT, f"01_mold_frame_calc_{REV}.pdf")   # розбірний каркас: розрахунок і використання

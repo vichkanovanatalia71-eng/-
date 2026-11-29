@@ -122,12 +122,9 @@ def classify_regions(pts, nrm):
         void = ((pts[:, 0] > bv["x0"] - 1.5) & (pts[:, 0] < bv["x1"] + 1.5) & (pts[:, 1] > bv["y0"] - 1.5) & (pts[:, 1] < bv["y1"] + 1.5)
                 & (pts[:, 2] < zv + 0.6) & (pts[:, 2] > -1.0))
         reg[void] = "base_void"
-    # v3.2: зона напису — за фактичними межами (зі знаком-I і хвилею над рядком)
+    # v3.8: зона логотипа — за фактичними межами напису і знака над ним (brand.logo_block)
     from . import brand as _br
-    _li = _br.wordmark_layout()["info"]
-    (_x0, _x1), (_y0, _y1) = _li["x_range"], _li["y_range"]
-    logo = ((pts[:, 1] < -v(p.D) / 2 + v(p.LOGO_DEPTH) + 0.05) & (pts[:, 2] > v(p.LOGO_Z) + _y0 - 1) & (pts[:, 2] < v(p.LOGO_Z) + _y1 + 1)
-            & (pts[:, 0] > _x0 - 1) & (pts[:, 0] < _x1 + 1))
+    logo = (pts[:, 1] < -v(p.D) / 2 + v(p.LOGO_DEPTH) + 0.05) & _br.in_logo(pts[:, 0], pts[:, 2], 1.0)
     reg[logo] = "logo"
     if v(p.NFC_ON):   # v3.3: знак NFC на верху — та сама «логотипна» зона (перемички між дугами/літерами — не стінка)
         nb = _br.nfc_symbol()["info"]["bounds"]
@@ -135,9 +132,6 @@ def classify_regions(pts, nrm):
         nfc = ((pts[:, 2] > v(p.H) - v(p.LOGO_DEPTH) - 0.05) & (pts[:, 0] > nx_ + nb[0] - 1) & (pts[:, 0] < nx_ + nb[2] + 1)
                & (pts[:, 1] > ny_ + nb[1] - 1) & (pts[:, 1] < ny_ + nb[3] + 1))
         reg[nfc] = "logo"
-    if v(p.MARK_ON):
-        mk = (pts[:, 1] < -v(p.D) / 2 + v(p.LOGO_DEPTH) + 0.05) & (np.abs(pts[:, 2] - v(p.MARK_Z)) < v(p.MARK_H) / 2 + 1) & (np.abs(pts[:, 0] - v(p.MARK_X)) < 20)
-        reg[mk] = "logo"
     return reg
 
 
