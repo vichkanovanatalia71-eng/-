@@ -249,6 +249,91 @@ def readme(info, board):
     return "\n".join(L) + "\n"
 
 
+ORDER_ZIP = os.path.join(TOOL, "print", f"STICKBOX_01_{REV}_print_order.zip")
+
+
+def order_pack(info):
+    """Пакет для виконавця друку: лише деталі, які друкують (FDM + смола), текст замовлення й картинка — без довідкових тіл."""
+    prt = [pp for pp in PARTS if pp[3] in (FDM, RESIN)]
+    # картинка: лише деталі для друку
+    cw, ch, cap, cols = 450, 338, 54, 5
+    f1, f2, f3 = ImageFont.truetype(FONT_B, 28), ImageFont.truetype(FONT_B, 22), ImageFont.truetype(FONT, 15)
+    rows = [(FDM, "FDM, PETG — 9 деталей"), (RESIN, "Смола (SLA / MSLA) — 5 деталей")]
+    H = 90 + sum(44 + ((sum(1 for pp in prt if pp[3] == g) + cols - 1) // cols) * (ch + cap) for g, _ in rows) + 10
+    sheet = Image.new("RGB", (cw * cols, H), "white")
+    dr = ImageDraw.Draw(sheet)
+    dr.text((20, 16), f"STICKBOX 01 {REV} — деталі для 3D-друку (по 1 шт.; найбільша 188 × 158 мм — вміщується в 250 × 250 × 250)",
+            fill="#111", font=f1)
+    y = 70
+    for g, title in rows:
+        dr.text((20, y + 8), title, fill="#111", font=f2)
+        y += 44
+        items = [pp for pp in prt if pp[3] == g]
+        for i, (fn, code, name, grp, qty, step, note) in enumerate(items):
+            x0, y0 = (i % cols) * cw, y + (i // cols) * (ch + cap)
+            im = Image.open(os.path.join(PREV, f"{code}.png")).convert("RGB")
+            im.thumbnail((cw - 8, ch - 8))
+            sheet.paste(im, (x0 + (cw - im.width) // 2, y0))
+            t = f"{info[code]['file']}"
+            while dr.textlength(t, font=f3) > cw - 16:
+                t = t[:-2].rstrip() + "…"
+            dr.text((x0 + 10, y0 + ch + 2), t, fill="#111", font=f3)
+            bb = info[code]["bbox"]
+            dr.text((x0 + 10, y0 + ch + 22), f"{bb[0]} × {bb[1]} × {bb[2]} мм · {info[code]['volume_ml']} см³", fill="#555", font=f3)
+        y += ((len(items) + cols - 1) // cols) * (ch + cap)
+    png = os.path.join(PREV, "00_print_order_parts.png")
+    sheet.save(png)
+
+    def block(g):
+        out, tot = [], 0.0
+        for fn, code, name, grp, qty, step, note in prt:
+            if grp != g:
+                continue
+            i = info[code]
+            tot += i["volume_ml"]
+            out.append(f"  {i['file']}\n      {code} — {name}; {qty} шт.; габарит {i['bbox'][0]} × {i['bbox'][1]} × {i['bbox'][2]} мм; "
+                       f"об'єм суцільного тіла {i['volume_ml']} см³")
+        return out, tot
+    a, ta = block(FDM)
+    b, tb = block(RESIN)
+    big = max(max(info[pp[1]]["bbox"]) for pp in prt)
+    T = [f"STICKBOX 01 Monolith ({REV}) — замовлення на 3D-друк оснащення для силіконових форм", "",
+         f"14 деталей, усі — по 1 шт. Розміри в міліметрах; масштаб у файлах уже правильний — НЕ масштабувати.",
+         "Кожна деталь у файлі вже повернута так, як її друкувати (лежить на столі, Z угору).",
+         f"Найбільший розмір серед усіх деталей — {big} мм: усе вміщується в 250 × 250 × 250 мм.",
+         "Що є що — на картинці 00_print_order_parts.png.", "",
+         "А. FDM, PETG — папка FDM_PETG (9 деталей):", *a,
+         f"  Сума об'ємів суцільних тіл: {ta:.0f} см³. Реальна вага менша — залежить від заповнення; її покаже слайсер.",
+         "  Налаштування: 4–5 периметрів, заповнення 30–40 %; вушка, фланці й обручі — суцільні.",
+         "  Половини каркасів (T02a/T02b, T09a/T09b) друкуються стоячи, без підтримок: обручі знизу скошені під 45°.",
+         "  Внутрішню поверхню каркасів (з ключами) після друку бажано зашліфувати P240 і покрити лаком.", "",
+         "Б. Смола (SLA / MSLA) — папка SMOLA_resin (5 деталей):", *b,
+         f"  Сума об'ємів суцільних тіл: {tb:.0f} см³ (майстри можна друкувати порожнистими — див. нижче).",
+         "  Поверхні, з яких знімається силікон, переходять на готовий виріб, тому вони мають бути гладкими, без слідів підтримок:",
+         "    T01 і T08 — усі зовнішні поверхні, крім нижньої грані (вона лежить на плиті й силікону не торкається);",
+         "    T06 — внутрішні поверхні (у неї заливають силікон).",
+         "  Логотип на передній грані T01 і знак NFC на верхній — заглиблення 1.0 мм: не заповнювати під час шліфування.",
+         "  Якщо друкувати порожнистими: зливні отвори — лише на нижній грані T01/T08, оминаючи отвори під штифти плити",
+         "  (3 у T01, 2 у T08);",
+         "  у T06 — лише на зовнішніх гранях.",
+         "  Якщо смолою не друкуєте — напишіть: тоді обговоримо FDM для майстрів (тонкий шар і шліфування до гладкості).", "",
+         "НЕ друкувати: силіконові форми, виріб і дошку-основу (вона з фанери 12 мм) — їх у цьому архіві немає.", "",
+         "Повна документація до форм — у пакеті для формувальника (STICKBOX_01_v3.8_molds_handoff.zip)."]
+    text = "\n".join(T) + "\n"
+    txt = os.path.join(PREV, "ЗАМОВЛЕННЯ_НА_ДРУК.txt")
+    open(txt, "w", encoding="utf-8").write(text)
+    if os.path.exists(ORDER_ZIP):
+        os.remove(ORDER_ZIP)
+    top = f"STICKBOX_01_{REV}_druk"
+    sub = {FDM: "FDM_PETG", RESIN: "SMOLA_resin"}
+    with zipfile.ZipFile(ORDER_ZIP, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        z.write(txt, f"{top}/ЗАМОВЛЕННЯ_НА_ДРУК.txt")
+        z.write(png, f"{top}/00_print_order_parts.png")
+        for fn, code, name, grp, *_ in prt:
+            z.write(path_of(fn), f"{top}/{sub[grp]}/{os.path.basename(fn)}")
+    print("order zip", ORDER_ZIP, round(os.path.getsize(ORDER_ZIP) / 1e6, 1), "MB; FDM solid", round(ta), "cm3; resin solid", round(tb), "cm3; max", big)
+
+
 def main():
     board = export_refs()
     info = measure()
@@ -275,6 +360,7 @@ def main():
                 z.write(os.path.join(PREV, f), f"{top}/previews/{f}")
     open(os.path.join(PREV, "README.md"), "w").write(text)
     json.dump(info, open(os.path.join(PREV, "tooling_stl_info.json"), "w"), ensure_ascii=False, indent=1)
+    order_pack(info)
     bad = [c for c, i in info.items() if not i["watertight"]]
     print("parts", len(info), "not watertight:", bad or "none", "zip", ZIP, round(os.path.getsize(ZIP) / 1e6, 1), "MB")
 
