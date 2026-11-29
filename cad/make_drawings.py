@@ -566,10 +566,10 @@ S = DR.Sheet("Логотип", "Логотип і знак NFC — артвор�
              "дебосинг у корпусі 01; фарба для бетону", "1.5:1 (1:1)", 7, NS, notes=[
                  f"1. Логотип врізаний у фронтальну грань на {v(p.LOGO_DEPTH)} мм, стінки кишень 90° до грані (знімаються еластичною формою).",
                  "2. Основна версія логотипа (брендбук STICKBOX 1.1): знак над написом, у написі звичайна I. Пропорції як у брендбуку: "
-                 f"знак {v(p.MARK_H) / v(p.LOGO_CAP_H):.2f} висоти великих літер, проміжок {LB.get('gap', 0):.1f} мм, зсув знака праворуч {v(p.MARK_X):.1f} мм; "
+                 f"знак {v(p.MARK_H) / v(p.LOGO_CAP_H):.2f} висоти великих літер, проміжок {LB.get('gap', 0):.1f} мм, зсув знака праворуч {v(p.MARK_X) - v(p.LOGO_X):.1f} мм; "
                  f"контур хвилі ≤{BR.mark_fidelity()['dev_p95_mm']} мм від еталона (95 % точок).",
                  f"3. Перемички бетону: хвиля / стік ≥{v(p.MARK_WEB)} (факт {LB.get('web_min_mm', 0):.1f}), стік / «крапка» {LB.get('cap_gap_mm', 0):.1f}, "
-                 f"між літерами ≥{LW['info']['min_letter_gap_mm']} мм (у брендбуку S–T і K–B торкаються — тонкі пари розсунуто, напис +{sum(LW['info'].get('pair_opened_mm') or [0]):.1f} мм). "
+                 f"між літерами ≥{LW['info']['min_letter_gap_mm']} мм (у брендбуку при цьому розмірі частина пар торкається — тонкі пари розсунуто, напис +{sum(LW['info'].get('pair_opened_mm') or [0]):.1f} мм). "
                  f"Кінчики хвилі R{v(p.MARK_TIP_R)}, гачок R{v(p.MARK_HOOK_R)}, кути стіка R{v(p.MARK_BAR_R)}.",
                  "4. Напис — Montserrat ExtraBold (OFL), трекінг брендбука. Знак — трасування основної версії брендбука, плавні B-сплайни; за наявності векторного оригіналу — звірити.",
                  f"5. Фарба: STICK і знак «i» — {CG_[0]} {CG_[1]}; BOX, хвиля і знак NFC — {CT_[0]} {CT_[1]} (підібрати фарбу для бетону за еталоном). "
@@ -601,23 +601,28 @@ if MKP:
     _fill(MKP["cap"], GREY, mx, mz)
 # контекст: низ грані, межі пласкої частини фронту (далі — R вертикальних ребер)
 xf = v(p.W) / 2 - v(p.R_V)
+xs_ = d["pocket_cx"] - v(p.SLOT_W) / 2          # v3.8b: лівий край прорізу-вітрини — межа зони тримача девайса
 S.line(V.P((-xf, Y0, 0)), V.P((xf, Y0, 0)), "v")
-V.center_v((0, Y0, zl), 12); V.center_h((0, Y0, zl), 40)
+S.line(V.P((-xf, Y0, 0)), V.P((-xf, Y0, v(p.H) - v(p.R_TOP))), "h")                  # край пласкої частини (далі R14)
+S.line(V.P((xs_, Y0, v(p.H) - v(p.SLOT_DEPTH))), V.P((xs_, Y0, v(p.H) - v(p.R_TOP))), "h")   # край прорізу-вітрини
+V.center_v((v(p.LOGO_X), Y0, zl), 12); V.center_h((v(p.LOGO_X), Y0, zl), 40)
 wx0, wx1, wz0, wz1 = LB["word"]
 V.dim((wx0, Y0, wz0), (wx1, Y0, wz0), "h", off=-10, txt=f"{wx1 - wx0:.1f}")
+V.dim((-xf, Y0, wz0), (wx0, Y0, wz0), "h", off=-10, txt=f"{wx0 + xf:.1f}")       # відступ від краю пласкої частини
+V.dim((wx1, Y0, wz0), (xs_, Y0, wz0), "h", off=-10, txt=f"{xs_ - wx1:.1f}")      # відступ до прорізу (зони тримача)
 V.dim((wx1, Y0, zl - Ch / 2), (wx1, Y0, zl + Ch / 2), "v", off=6, txt=f"{Ch:.1f}")
 V.dim((wx0, Y0, 0), (wx0, Y0, zl - Ch / 2), "v", off=-8, txt=f"{zl - Ch / 2:.1f}")
 gaps = [ga.distance(gb) for (_, ga), (_, gb) in zip(wm, wm[1:])]
 if MKP:
     mx0, mx1, mz0, mz1 = LB["mark"]
-    V.dim((mx0, Y0, mz0), (mx0, Y0, mz1), "v", off=-14, txt=f"{mz1 - mz0:.1f}")
+    V.dim((mx0, Y0, mz0), (mx0, Y0, mz1), "v", off=-8, txt=f"{mz1 - mz0:.1f}")
     V.dim((wx1, Y0, zl + Ch / 2), (wx1, Y0, mz0), "v", off=6, txt=f"{mz0 - zl - Ch / 2:.1f}")
     V.dim((wx1, Y0, 0), (wx1, Y0, mz1), "v", off=18, txt=f"{mz1:.1f}")
     V.dim((mx0, Y0, mz1), (mx1, Y0, mz1), "h", off=8, txt=f"{mx1 - mx0:.1f}")
     st, cp, swo = [_aff.translate(MKP[k_], mx, mz) for k_ in ("stem", "cap", "swoosh")]
     bars = _uu([st, cp])
     a_, b_ = _np(swo, st); mid = ((a_.x + b_.x) / 2, (a_.y + b_.y) / 2)
-    V.leader((mid[0], Y0, mid[1]), -30, -20, f"перемичка хвиля / стік {swo.distance(bars):.1f}")
+    V.leader((mid[0], Y0, mid[1]), -34, -20, f"перемичка хвиля / стік {swo.distance(bars):.1f}")
     a_, b_ = _np(st, cp); mid = ((a_.x + b_.x) / 2, (a_.y + b_.y) / 2)
     V.leader((mid[0], Y0, mid[1]), 34, -12, f"щілина стік / «крапка» {st.distance(cp):.1f}")
     tip = max(swo.exterior.coords, key=lambda q: q[0] + q[1])

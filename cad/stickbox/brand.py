@@ -410,7 +410,7 @@ def _glyph_polys(text, font_path, cap_h, track=0.0):
 
 @lru_cache(maxsize=2)
 def wordmark_layout():
-    """Напис STICKBOX у мм; центр по X = 0, центр по висоті великих літер = 0.
+    """Напис STICKBOX у мм; центр по X = LOGO_X (v3.8b; раніше 0), центр по висоті великих літер = 0.
     v3.2 (LOGO_I_MARK): літера I — фірмовий знак: стік + «крапка» займають висоту великих літер (від базової лінії до
     верху), хвиля піднімається над рядком. Відстані знак↔T і знак↔C — як у шрифті між T|I та I|C (не менше перемички).
     Повертає dict(letters=[(ch, geom)], mark={name: (полігон, радіус)} або None, swoosh=полігон або None, info)."""
@@ -458,7 +458,7 @@ def wordmark_layout():
                     **{kk: vv for kk, vv in FAIR_INFO.items() if kk != "runs"}, runs=FAIR_INFO.get("runs"))
     geoms = [g for _, g in letters] + ([_rounded(*mark["swoosh"])] if mark else [])
     allb = unary_union(geoms).bounds
-    dx = -(allb[0] + allb[2]) / 2
+    dx = -(allb[0] + allb[2]) / 2 + v(p.LOGO_X)      # v3.8b: центр напису — LOGO_X (група зсунута від зони тримача)
     dy = -Ch / 2
     letters = [(ch, affinity.translate(g, dx, dy)) for ch, g in letters]
     if mark:
