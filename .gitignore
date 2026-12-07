@@ -4,3 +4,4 @@ cad/render/node_modules/
 cad/render/package-lock.json
 .DS_Store
 cad/render/glb/*.glb
+packaging/study/_build/

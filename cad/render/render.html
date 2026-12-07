@@ -91,6 +91,11 @@ const MAT = {
   paint_box: () => new THREE.MeshStandardMaterial({ color: '#24b6c2', roughness: 0.9, envMapIntensity: 0.5 }),
   led: () => new THREE.MeshStandardMaterial({ color: '#e8eef0', roughness: 0.35, emissive: '#cfe6ff', emissiveIntensity: 0.35 }),  // світлова смужка девайса
   button: () => new THREE.MeshStandardMaterial({ color: '#2b2d30', roughness: 0.5 }),
+  board: () => new THREE.MeshStandardMaterial({ color: S.boardColor || '#cdb38f', roughness: 0.88, side: THREE.DoubleSide }),       // картон: стінки
+  board_flap: () => new THREE.MeshStandardMaterial({ color: S.flapColor || '#b6976c', roughness: 0.9, side: THREE.DoubleSide }),   // клапани, вушка
+  board_lock: () => new THREE.MeshStandardMaterial({ color: S.lockColor || '#24b6c2', roughness: 0.8, side: THREE.DoubleSide }),   // замки, язики
+  ribbon: () => new THREE.MeshPhysicalMaterial({ color: S.ribbonColor || '#24b6c2', roughness: 0.35, sheen: 1.0, sheenRoughness: 0.3, sheenColor: '#ffffff' }),
+  seal: () => new THREE.MeshStandardMaterial({ color: S.sealColor || '#f4f1ea', roughness: 0.6 }),
 };
 
 const loader = new GLTFLoader();
@@ -108,6 +113,11 @@ gltf.scene.traverse(o => {
   o.castShadow = true; o.receiveShadow = true;
 });
 function guess(n){
+  if (n.startsWith('bxl_')) return 'board_lock';
+  if (n.startsWith('bxf_')) return 'board_flap';
+  if (n.startsWith('bx_')) return 'board';
+  if (n.startsWith('ribbon')) return 'ribbon';
+  if (n.startsWith('seal')) return 'seal';
   if (n.startsWith('logo_stick')) return 'paint_stick';
   if (n.startsWith('logo_box')) return 'paint_box';
   if (n.startsWith('felt')) return 'felt';
