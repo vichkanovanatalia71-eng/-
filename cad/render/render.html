@@ -91,13 +91,14 @@ const MAT = {
   paint_box: () => new THREE.MeshStandardMaterial({ color: '#24b6c2', roughness: 0.9, envMapIntensity: 0.5 }),
   led: () => new THREE.MeshStandardMaterial({ color: '#e8eef0', roughness: 0.35, emissive: '#cfe6ff', emissiveIntensity: 0.35 }),  // світлова смужка девайса
   button: () => new THREE.MeshStandardMaterial({ color: '#2b2d30', roughness: 0.5 }),
-  board: () => new THREE.MeshStandardMaterial({ color: S.boardColor || '#cdb38f', roughness: 0.88, side: THREE.DoubleSide }),       // картон: стінки
-  board_flap: () => new THREE.MeshStandardMaterial({ color: S.flapColor || '#b6976c', roughness: 0.9, side: THREE.DoubleSide }),   // клапани, вушка
-  board_lock: () => new THREE.MeshStandardMaterial({ color: S.lockColor || '#24b6c2', roughness: 0.8, side: THREE.DoubleSide }),   // замки, язики
-  ribbon: () => new THREE.MeshPhysicalMaterial({ color: S.ribbonColor || '#24b6c2', roughness: 0.42, sheen: 0.45, sheenRoughness: 0.4, sheenColor: S.ribbonSheen || '#3fc9d3', side: THREE.DoubleSide }),   // атлас
+  board: () => new THREE.MeshStandardMaterial({ color: S.boardColor || '#cdb38f', roughness: 0.88, envMapIntensity: S.boardEnv ?? 1.0, side: THREE.DoubleSide }),       // картон: стінки
+  board_flap: () => new THREE.MeshStandardMaterial({ color: S.flapColor || '#b6976c', roughness: 0.9, envMapIntensity: S.boardEnv ?? 1.0, side: THREE.DoubleSide }),   // клапани, вушка
+  board_lock: () => new THREE.MeshStandardMaterial({ color: S.lockColor || '#24b6c2', roughness: 0.8, envMapIntensity: S.boardEnv ?? 1.0, side: THREE.DoubleSide }),   // замки, язики
+  ribbon: () => new THREE.MeshPhysicalMaterial({ color: S.ribbonColor || '#24b6c2', roughness: 0.42, sheen: 0.45, sheenRoughness: 0.4, sheenColor: S.ribbonSheen || '#3fc9d3', envMapIntensity: S.ribbonEnv ?? 1.0, side: THREE.DoubleSide }),   // атлас
   seal: () => new THREE.MeshStandardMaterial({ color: S.sealColor || '#f4f1ea', roughness: 0.6 }),
-  print_white: () => new THREE.MeshStandardMaterial({ color: S.printWhite || '#f6f5f0', roughness: 0.7, side: THREE.DoubleSide }),     // друк на коробці
-  print_tiffany: () => new THREE.MeshStandardMaterial({ color: '#24b6c2', roughness: 0.7, side: THREE.DoubleSide }),
+  print_white: () => new THREE.MeshStandardMaterial({ color: S.printWhite || '#f6f5f0', roughness: 0.7, envMapIntensity: S.boardEnv ?? 1.0, side: THREE.DoubleSide }),     // друк на коробці
+  print_tiffany: () => new THREE.MeshStandardMaterial({ color: '#24b6c2', roughness: 0.7, envMapIntensity: S.boardEnv ?? 1.0, side: THREE.DoubleSide }),
+  board_inside: () => new THREE.MeshStandardMaterial({ color: S.insideColor || '#ebe6dc', roughness: 0.92, side: THREE.DoubleSide }),   // внутрішній шар картону
 };
 
 const loader = new GLTFLoader();
@@ -113,6 +114,7 @@ gltf.scene.traverse(o => {
   if (cfg.visible === false) o.visible = false;
   if (cfg.offset) o.position.add(new THREE.Vector3(...cfg.offset));
   o.castShadow = true; o.receiveShadow = true;
+  if (o.name.startsWith('print_') || o.name.startsWith('inside_')) o.castShadow = false;   // тонкі шари на картоні: без «акне» тіней
 });
 function guess(n){
   if (n.startsWith('bxl_')) return 'board_lock';
@@ -122,6 +124,7 @@ function guess(n){
   if (n.startsWith('seal')) return 'seal';
   if (n.startsWith('print_white')) return 'print_white';
   if (n.startsWith('print_tiffany')) return 'print_tiffany';
+  if (n.startsWith('inside_')) return 'board_inside';
   if (n.startsWith('logo_stick')) return 'paint_stick';
   if (n.startsWith('logo_box')) return 'paint_box';
   if (n.startsWith('felt')) return 'felt';

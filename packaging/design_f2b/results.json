@@ -1,0 +1,296 @@
+{
+ "variant": "Ф2-Б, α = 60°, ручки Р-Т1",
+ "T_mm": 1.5,
+ "belt_mm": 42.0,
+ "ribbon_w_mm": 25.0,
+ "bleed_mm": 3.0,
+ "gaps": {
+  "0": {
+   "gap_mm": 0.0,
+   "blank_mm": [
+    453.9,
+    615.9
+   ],
+   "blank_area_cm2": 1244.7,
+   "cut_m": 2.117,
+   "crease_m": 1.402,
+   "panels": 10,
+   "placement_err_mm": 0.0,
+   "outer_mm": [
+    125.0,
+    199.8,
+    173.0
+   ],
+   "creases_mm": {
+    "base_depth": 197.22,
+    "slope_front": 197.22,
+    "slope_back": 195.49,
+    "length": 123.5
+   },
+   "collisions_final": [],
+   "product_fit": {
+    "min_mm": 0.0,
+    "p5_mm": 1.0,
+    "at": [
+     -51.5,
+     42.2,
+     0.0
+    ],
+    "overlap_mm3": 0.0
+   },
+   "ribbon": {
+    "belt_mm": 602.6,
+    "loop_mm": 241.6,
+    "total_mm": 844.2,
+    "loop_h_mm": 110.0,
+    "lean_deg": 14.0
+   },
+   "print": {
+    "front_logo_mm": [
+     51.0,
+     42.5
+    ],
+    "back_wordmark_mm": [
+     44.0,
+     5.8
+    ],
+    "end_mark_mm": [
+     38.3,
+     40.0
+    ],
+    "margin_to_panel_edge_mm": {
+     "front_logo": 37.0,
+     "back_wordmark": 40.5,
+     "end_mark": 29.5
+    },
+    "clear_of_ribbons_mm": {
+     "front_logo": 4.0,
+     "back_wordmark": 7.5
+    },
+    "ink_area_cm2": {
+     "graphite": 1289.8,
+     "tiffany": 11.34,
+     "white_knockout": 7.3
+    }
+   },
+   "files": [
+    "design_f2b/dielines/f2b_gap0_1to1.pdf",
+    "design_f2b/dielines/f2b_gap0.dxf",
+    "design_f2b/dielines/f2b_gap0_drawing.pdf",
+    "design_f2b/print/f2b_outside_gap0_1to1.pdf",
+    "design_f2b/print/f2b_outside_gap0_1to1.svg"
+   ],
+   "collisions_during_fold": {},
+   "product_hits_during_fold": {}
+  },
+  "m05": {
+   "gap_mm": -0.5,
+   "blank_mm": [
+    451.9,
+    612.5
+   ],
+   "blank_area_cm2": 1231.1,
+   "cut_m": 2.137,
+   "crease_m": 1.379,
+   "panels": 14,
+   "placement_err_mm": 0.0,
+   "outer_mm": [
+    125.0,
+    198.7,
+    172.0
+   ],
+   "creases_mm": {
+    "base_depth": 196.07,
+    "slope_front": 196.07,
+    "slope_back": 194.33,
+    "length": 123.5
+   },
+   "collisions_final": [],
+   "product_fit": {
+    "min_mm": 0.0,
+    "p5_mm": 0.85,
+    "at": [
+     -50.0,
+     41.2,
+     0.0
+    ],
+    "overlap_mm3": 296.56
+   },
+   "ribbon": {
+    "belt_mm": 599.1,
+    "loop_mm": 241.6,
+    "total_mm": 840.8,
+    "loop_h_mm": 110.0,
+    "lean_deg": 14.0
+   },
+   "print": {
+    "front_logo_mm": [
+     51.0,
+     42.5
+    ],
+    "back_wordmark_mm": [
+     44.0,
+     5.8
+    ],
+    "end_mark_mm": [
+     38.3,
+     40.0
+    ],
+    "margin_to_panel_edge_mm": {
+     "front_logo": 37.0,
+     "back_wordmark": 40.5,
+     "end_mark": 29.2
+    },
+    "clear_of_ribbons_mm": {
+     "front_logo": 4.0,
+     "back_wordmark": 7.5
+    },
+    "ink_area_cm2": {
+     "graphite": 1276.8,
+     "tiffany": 11.34,
+     "white_knockout": 7.3
+    }
+   },
+   "files": [
+    "design_f2b/dielines/f2b_gapm05_1to1.pdf",
+    "design_f2b/dielines/f2b_gapm05.dxf",
+    "design_f2b/dielines/f2b_gapm05_drawing.pdf",
+    "design_f2b/print/f2b_outside_gapm05_1to1.pdf",
+    "design_f2b/print/f2b_outside_gapm05_1to1.svg"
+   ]
+  },
+  "m10": {
+   "gap_mm": -1.0,
+   "blank_mm": [
+    449.9,
+    609.0
+   ],
+   "blank_area_cm2": 1219.1,
+   "cut_m": 2.125,
+   "crease_m": 1.364,
+   "panels": 14,
+   "placement_err_mm": 0.0,
+   "outer_mm": [
+    125.0,
+    197.5,
+    171.0
+   ],
+   "creases_mm": {
+    "base_depth": 194.91,
+    "slope_front": 194.91,
+    "slope_back": 193.18,
+    "length": 123.5
+   },
+   "collisions_final": [],
+   "product_fit": {
+    "min_mm": 0.0,
+    "p5_mm": 0.66,
+    "at": [
+     -53.8,
+     42.6,
+     0.0
+    ],
+    "overlap_mm3": 847.21
+   },
+   "ribbon": {
+    "belt_mm": 595.7,
+    "loop_mm": 241.6,
+    "total_mm": 837.3,
+    "loop_h_mm": 110.0,
+    "lean_deg": 14.0
+   },
+   "print": {
+    "front_logo_mm": [
+     51.0,
+     42.5
+    ],
+    "back_wordmark_mm": [
+     44.0,
+     5.8
+    ],
+    "end_mark_mm": [
+     38.3,
+     40.0
+    ],
+    "margin_to_panel_edge_mm": {
+     "front_logo": 37.0,
+     "back_wordmark": 40.5,
+     "end_mark": 28.8
+    },
+    "clear_of_ribbons_mm": {
+     "front_logo": 4.0,
+     "back_wordmark": 7.5
+    },
+    "ink_area_cm2": {
+     "graphite": 1264.4,
+     "tiffany": 11.34,
+     "white_knockout": 7.3
+    }
+   },
+   "files": [
+    "design_f2b/dielines/f2b_gapm10_1to1.pdf",
+    "design_f2b/dielines/f2b_gapm10.dxf",
+    "design_f2b/dielines/f2b_gapm10_drawing.pdf",
+    "design_f2b/print/f2b_outside_gapm10_1to1.pdf",
+    "design_f2b/print/f2b_outside_gapm10_1to1.svg"
+   ]
+  }
+ },
+ "print": {
+  "front_logo_mm": [
+   51.0,
+   42.5
+  ],
+  "back_wordmark_mm": [
+   44.0,
+   5.8
+  ],
+  "end_mark_mm": [
+   38.3,
+   40.0
+  ],
+  "margin_to_panel_edge_mm": {
+   "front_logo": 37.0,
+   "back_wordmark": 40.5,
+   "end_mark": 29.5
+  },
+  "clear_of_ribbons_mm": {
+   "front_logo": 4.0,
+   "back_wordmark": 7.5
+  },
+  "ink_area_cm2": {
+   "graphite": 1289.8,
+   "tiffany": 11.34,
+   "white_knockout": 7.3
+  }
+ },
+ "unboxing_product_hits": {},
+ "unboxing_tucks_left_in_hits": [
+  [
+   "bxl_end_L_tuckF0",
+   1593.0
+  ],
+  [
+   "bxl_end_R_tuckF0",
+   2577.1
+  ]
+ ],
+ "renders": [
+  "hero_front.png",
+  "hero_back.png",
+  "side_left.png",
+  "section.png",
+  "pack_0.png",
+  "pack_1.png",
+  "pack_2.png",
+  "pack_3.png",
+  "pack_4.png",
+  "pack_5.png",
+  "pack_6.png",
+  "pack_7.png",
+  "unbox_0.png",
+  "unbox_1.png",
+  "unbox_2.png",
+  "unbox_3.png"
+ ]
+}

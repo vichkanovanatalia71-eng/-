@@ -6,3 +6,4 @@ cad/render/package-lock.json
 cad/render/glb/*.glb
 packaging/study/_build/
 packaging/study_tri/_build/
+packaging/design_f2b/_build/
