@@ -41,12 +41,15 @@ class Dieline:
     notes: dict = field(default_factory=dict)
 
     def add(self, name, poly, parent=None, hinge=None, angle=0.0, step=0, kind="panel", lift=0.0):
-        self.panels[name] = Panel(name, [tuple(map(float, q)) for q in poly], parent, hinge, angle, step, kind, lift)
+        snap = lambda q: tuple(round(float(c), 6) + 0.0 for c in q)      # прибрати шум ~1e-14 (спільні ребра — точно)
+        self.panels[name] = Panel(name, [snap(q) for q in poly], parent, tuple(map(snap, hinge)) if hinge else None,
+                                  angle, step, kind, lift)
         return self.panels[name]
 
     # ------------------------------------------------ 2D: контур різу, біги
     def blank(self):
-        u = unary_union([Polygon(p.poly).buffer(0) for p in self.panels.values()])
+        # панелі, що лише торкаються по бігу (з точністю до 1e-4), зливаються в одну заготовку
+        u = unary_union([Polygon(p.poly).buffer(1e-4, join_style=2) for p in self.panels.values()]).buffer(-1e-4, join_style=2)
         for h in self.holes:
             u = u.difference(Polygon(h))
         return u
@@ -57,7 +60,7 @@ class Dieline:
         for p in self.panels.values():
             if not p.parent:
                 continue
-            sh = Polygon(p.poly).boundary.intersection(Polygon(self.panels[p.parent].poly).boundary)
+            sh = Polygon(p.poly).boundary.intersection(Polygon(self.panels[p.parent].poly).boundary.buffer(1e-4))
             parts = [g for g in getattr(sh, "geoms", [sh]) if g.geom_type == "LineString" and g.length > 0.1]
             if not parts:
                 raise ValueError(f"{p.name}: немає спільного ребра з {p.parent}")
@@ -102,8 +105,9 @@ class Dieline:
             a = -a
         return np.array([x0, y0, 0.0]), a
 
-    def transforms(self, u=None):
-        """u — «час» складання в кроках (None — повністю складено). Повертає {панель: матриця 4×4}."""
+    def transforms(self, u=None, angles=None):
+        """u — «час» складання в кроках (None — повністю складено). angles — {панель: кут} замість кута за кроком
+        (для кінематики, як-от розкриття склеєної трубки; зсув шару тоді — повний). Повертає {панель: матриця 4×4}."""
         T = {}
 
         def ease(x):
@@ -117,8 +121,11 @@ class Dieline:
                 T[name] = np.eye(4); return T[name]
             par = tf(p.parent)
             prog = 1.0 if u is None else ease(u - (p.step - 1))
+            ang = p.angle * prog
+            if angles and name in angles:
+                ang, prog = angles[name], 1.0
             o, a = self._axis(p)
-            R = trimesh.transformations.rotation_matrix(math.radians(p.angle * prog), a, o)
+            R = trimesh.transformations.rotation_matrix(math.radians(ang), a, o)
             L = trimesh.transformations.translation_matrix([0, 0, p.lift * prog])
             T[name] = par @ R @ L
             return T[name]
@@ -126,10 +133,10 @@ class Dieline:
             tf(n)
         return T
 
-    def meshes(self, u=None):
+    def meshes(self, u=None, angles=None):
         """Панелі як тонкі пластини товщини T (±T/2 від середньої площини) у складеному стані."""
         out = {}
-        T = self.transforms(u)
+        T = self.transforms(u, angles)
         holes = [Polygon(h) for h in self.holes]
         for n, p in self.panels.items():
             pg = Polygon(p.poly).buffer(0)
@@ -142,7 +149,7 @@ class Dieline:
             out[n] = m
         return out
 
-    def point(self, name, xy, u=None):
+    def point(self, name, xy, u=None, angles=None):
         """Положення точки заготовки (на панелі name) у 3D."""
-        T = self.transforms(u)[name]
+        T = self.transforms(u, angles)[name]
         return (T @ np.array([xy[0], xy[1], 0.0, 1.0]))[:3]
