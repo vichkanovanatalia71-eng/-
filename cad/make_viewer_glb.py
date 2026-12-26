@@ -80,7 +80,15 @@ def board():
 
 
 lf, lb = MO.frame_halves("lid")
-L += [('mold_holder', MO.stiffener_holder(), 'print', (0.1, 0.3)), ('mold_coremold', MO.core_mold(), 'mold', (0.1, 0.3)),
+# v3.8.1: розбірна форма сердечника — половини, шпунт (окремо, щоб виділити кольором), болти стику й знімні штифти мосту
+from make_core_mold_figs import bolts as cm_bolts, dowels as cm_pins
+cm_a, cm_b = MO.core_mold_halves()
+cm_xs = MO.core_mold_spec()["xs"]
+cm_tongue = MO.core_mold_tongue().intersect(MO.box(cm_xs, 300, -300, 300, -300, 300))
+L += [('mold_holder', MO.stiffener_holder(), 'print', (0.1, 0.3)),
+      ('mold_cm_a', cm_a.cut(cm_tongue), 'mold', (0.1, 0.3)), ('mold_cm_tongue', cm_tongue, 'oring', (0.1, 0.3)),
+      ('mold_cm_b', cm_b, 'mold', (0.1, 0.3)), ('mold_cm_bolts', cm_bolts(), 'device', (0.1, 0.3)),
+      ('mold_cm_pins', cm_pins(), 'device', (0.1, 0.3)),
       ('mold_bolts', frame_bolts("body"), 'device', (0.1, 0.3)),
       *[(n_, s_, 'device', (0.1, 0.3)) for n_, s_ in zip(('mold_rods', 'mold_nuts_bridge', 'mold_nuts_board'), rods_and_nuts())],
       ('mold_board', board(), 'print', (0.1, 0.3)),

@@ -4,7 +4,7 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 const { spawn } = require('child_process');
 const { chromium } = require('playwright');
-const VIEW = path.resolve(__dirname, '..', '..', 'viewer');
+const VIEW = process.env.VIEW_DIR || path.resolve(__dirname, '..', '..', 'viewer');
 const THREE_DIR = process.env.THREE_DIR || path.join(__dirname, 'node_modules', 'three');
 const args = process.argv.slice(2);
 const stills = args[0] === '--stills';
