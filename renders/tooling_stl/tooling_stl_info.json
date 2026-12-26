@@ -119,17 +119,29 @@
   ],
   "size_mb": 3.9
  },
- "T06": {
-  "file": "T06_core_mold.stl",
-  "triangles": 18886,
+ "T06a": {
+  "file": "T06a_core_mold_left.stl",
+  "triangles": 14020,
   "watertight": true,
-  "volume_ml": 687.8,
+  "volume_ml": 346.5,
   "bbox": [
-   139.2,
-   101.2,
-   102.7
+   71.6,
+   126.3,
+   101.7
   ],
-  "size_mb": 0.94
+  "size_mb": 0.7
+ },
+ "T06b": {
+  "file": "T06b_core_mold_right.stl",
+  "triangles": 14644,
+  "watertight": true,
+  "volume_ml": 429.5,
+  "bbox": [
+   69.6,
+   126.3,
+   101.7
+  ],
+  "size_mb": 0.73
  },
  "T08": {
   "file": "T08_lid_master.stl",

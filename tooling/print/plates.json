@@ -109,20 +109,21 @@
   "size_mb": 2.41
  },
  {
-  "file": "STICKBOX_01_v3.8_R2_core_mold_T06.3mf",
-  "title": "Форма силіконової чашки сердечника T06",
-  "material": "смола",
+  "file": "STICKBOX_01_v3.8_R2_core_mold_T06a_T06b.3mf",
+  "title": "Розбірна форма силіконової чашки сердечника: половини T06a + T06b (відкритою стороною догори, без підтримок)",
+  "material": "смола або PETG",
   "parts": [
-   "T06_core_mold"
+   "T06a_core_mold_left",
+   "T06b_core_mold_right"
   ],
-  "objects_in_file": 1,
+  "objects_in_file": 2,
   "layout_mm": [
-   139.2,
-   101.2
+   151.2,
+   126.3
   ],
-  "max_height_mm": 102.7,
+  "max_height_mm": 101.7,
   "fits_256": true,
   "watertight": true,
-  "size_mb": 0.32
+  "size_mb": 0.45
  }
 ]

@@ -76,13 +76,13 @@ def main():
     print_orient = {
         "body_master": lambda s: s, "body_frame_front": lambda s: s, "body_frame_back": lambda s: s, "body_base_plate": lambda s: s,
         "finger_stiffener": flip, "stiffener_holder": flip, "core_silicone": lambda s: s, "core_spine_bridge": lambda s: s,
-        "core_mold": flip, "lid_master": lambda s: s, "lid_frame_front": lambda s: s, "lid_frame_back": lambda s: s, "lid_base_plate": lambda s: s,
+        "core_mold_left": flip, "core_mold_right": flip, "lid_master": lambda s: s, "lid_frame_front": lambda s: s, "lid_frame_back": lambda s: s, "lid_base_plate": lambda s: s,
         "rlid_master": lambda s: s, "rlid_sleeve": lambda s: s, "rlid_base_plate": lambda s: s,
         "gauge_hole_go_7p90": lambda s: s, "gauge_stick_heets": lambda s: s,
     }
     numbering = {
         "body_master": "T01", "body_frame_front": "T02a", "body_frame_back": "T02b", "body_base_plate": "T03", "finger_stiffener": "T04",
-        "core_spine_bridge": "T05", "core_mold": "T06", "core_silicone": "T07_ref_cast_part",
+        "core_spine_bridge": "T05", "core_mold_left": "T06a", "core_mold_right": "T06b", "core_silicone": "T07_ref_cast_part",
         "lid_master": "T08", "lid_frame_front": "T09a", "lid_frame_back": "T09b", "lid_base_plate": "T10",
         "rlid_master": "T18", "rlid_sleeve": "T19", "rlid_base_plate": "T20",
         "gauge_hole_go_7p90": "T13", "gauge_stick_heets": "T14", "stiffener_holder": "T17",
@@ -159,6 +159,8 @@ def main():
     R["silicone"] = silicone
     from stickbox import mold_check as MC        # v3.7: товщина силікону, прогин каркаса, зусилля на болтах
     R["mold_frame"] = MC.run()
+    from stickbox import core_mold_check as CMC  # v3.8.1: розбірна T06a + T06b — посадка, стик, розкриття
+    R["core_mold"] = CMC.run()
     with open(f"{REP}/analysis.json", "w") as f:
         json.dump(R, f, indent=2, ensure_ascii=False, default=float)
     with open(f"{REP}/parameters.json", "w") as f:

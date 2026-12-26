@@ -1,6 +1,6 @@
 # Протокол перевірки геометрії — STICKBOX 01 Monolith (ревізія v3.6)
 
-Згенеровано автоматично з B-Rep моделі (2026-11-29). Інструменти: CadQuery 2.8 / OpenCASCADE 7.8, trimesh, MuJoCo.
+Згенеровано автоматично з B-Rep моделі (2026-12-26). Інструменти: CadQuery 2.8 / OpenCASCADE 7.8, trimesh, MuJoCo.
 
 ## 1. Валідність тіл
 
@@ -194,7 +194,8 @@ TEREA (≈Ø7.2, патент PMI) — до 15°; HEETS (Ø7.42, FDA) — до 1
 | T17_stiffener_holder | так | 12.6 | 51.4 × 122.8 × 12.0 |
 | T07_ref_cast_part_core_silicone | так | 324.3 | 113.4 × 87.0 × 93.7 |
 | T05_core_spine_bridge | так | 413.2 | 166.1 × 136.0 × 85.7 |
-| T06_core_mold | так | 687.4 | 139.2 × 101.2 × 102.7 |
+| T06a_core_mold_left | так | 346.3 | 71.6 × 126.3 × 101.7 |
+| T06b_core_mold_right | так | 429.3 | 69.7 × 126.3 × 101.7 |
 | T08_lid_master | так | 57.7 | 108.5 × 82.7 × 14.6 |
 | T09a_lid_frame_front | так | 63.0 | 170.4 × 70.0 × 26.5 |
 | T09b_lid_frame_back | так | 62.6 | 170.4 × 68.5 × 26.5 |

@@ -39,7 +39,7 @@ mold_sil_kg = (sil["outer_mold_body_kg"] + sil["core_cup_kg"] + sil["lid_mold_kg
 tool = R["tooling"]
 fdm_keys = ["T02a_body_frame_front", "T02b_body_frame_back", "T03_body_base_plate", "T04_finger_stiffener", "T05_core_spine_bridge",
             "T09a_lid_frame_front", "T09b_lid_frame_back", "T10_lid_base_plate", "T17_stiffener_holder", "T19_rlid_sleeve", "T20_rlid_base_plate"]
-resin_keys = ["T01_body_master", "T06_core_mold", "T08_lid_master", "T18_rlid_master", "T13_gauge_hole_go_7p90", "T14_gauge_stick_heets"]
+resin_keys = ["T01_body_master", "T06a_core_mold_left", "T06b_core_mold_right", "T08_lid_master", "T18_rlid_master", "T13_gauge_hole_go_7p90", "T14_gauge_stick_heets"]
 fdm_kg = sum(tool[k]["volume_ml"] for k in tool if any(k.startswith(x[:3]) and x in k for x in fdm_keys)) * 1.27 / 1000 * 0.45  # ~45% ефективне заповнення
 resin_l = sum(tool[k]["volume_ml"] for k in tool if any(x in k for x in resin_keys)) / 1000 * 0.35  # порожнисті/з товщиною стінки
 

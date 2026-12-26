@@ -1,0 +1,97 @@
+{
+ "parting": {
+  "plane_x_mm": 0.0,
+  "tongue_base_mm": 5.5,
+  "tongue_top_mm": 1.5,
+  "tongue_height_mm": 2.0,
+  "clearance_side_mm": 0.15,
+  "clearance_tip_mm": 0.35,
+  "seam_length_mm": 282.7,
+  "core_lift_mm": 6.0
+ },
+ "size_mm": {
+  "T06a": [
+   71.6,
+   126.3,
+   101.7
+  ],
+  "T06b": [
+   69.6,
+   126.3,
+   101.7
+  ]
+ },
+ "volume_ml": {
+  "T06a": 346.3,
+  "T06b": 429.3
+ },
+ "valid": {
+  "T06a": true,
+  "T06b": true
+ },
+ "fit": {
+  "overlap_mm3": 0.0,
+  "side_gap_mm": 0.15,
+  "tip_gap_mm": 0.35
+ },
+ "cavity": {
+  "core_overlap_mm3": 0.0,
+  "core_volume_ml": 679.501,
+  "empty_volume_ml": 679.518
+ },
+ "seal": {
+  "faces": [
+   {
+    "area_mm2": 1384.5,
+    "touches_cavity": true,
+    "reaches_outside": false
+   },
+   {
+    "area_mm2": 2223.0,
+    "touches_cavity": false,
+    "reaches_outside": true
+   }
+  ],
+  "sealed": true
+ },
+ "bridge": {
+  "T05_overlap_mm3": 0.0
+ },
+ "open": {
+  "T06b_vs_core": {
+   "max_mm3": 0.0,
+   "at": null
+  },
+  "T06b_vs_T06a": {
+   "max_mm3": 0.0,
+   "at": null
+  },
+  "T06b_vs_T05": {
+   "max_mm3": 0.0,
+   "at": null
+  },
+  "core_lift_vs_T06a": {
+   "max_mm3": 1.07,
+   "at": [
+    0.0,
+    0.0,
+    -3.5
+   ]
+  },
+  "core_out_vs_T06a": {
+   "max_mm3": 0.0,
+   "at": null
+  },
+  "T05_out_vs_T06a": {
+   "max_mm3": 0.0,
+   "at": null
+  }
+ },
+ "one_piece_why": {
+  "floor_area_mm2": 7078,
+  "full_vacuum_kgf": 73.1,
+  "wall_draft_deg": 0.75,
+  "wall_gap_per_mm_lift": 0.0131
+ },
+ "pass": true
+}

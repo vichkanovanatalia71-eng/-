@@ -248,6 +248,25 @@ def checks(C, A, cap):
     dfl = mf["deflection"]["лиття бетону"]
     add("H. Модель виробу і форм", "H10", "Прогин каркаса під тиском бетону", f"{dfl['deflection_mm']:.3f} мм, {dfl['per_bolt_N']:.1f} Н на болт",
         "≤ 0.1 мм", dfl["deflection_mm"] <= 0.1)
+
+    # ---------------- I. Розбірна форма сердечника (v3.8.1)
+    m = A["core_mold"]
+    G = "I. Розбірна форма сердечника T06a + T06b"
+    add(G, "I1", "Половини складаються без перетину, шпунт входить у паз із рівним зазором",
+        f"перетин {m['fit']['overlap_mm3']} мм³, зазор {m['fit']['side_gap_mm']} по боках / {m['fit']['tip_gap_mm']} під вершиною",
+        "0 мм³; 0.15 / 0.35 мм", m["fit"]["overlap_mm3"] < 0.5 and abs(m["fit"]["side_gap_mm"] - m["parting"]["clearance_side_mm"]) < 0.02)
+    add(G, "I2", "Порожнина складеної форми = сердечник", f"{m['cavity']['empty_volume_ml']} мл проти {m['cavity']['core_volume_ml']}",
+        "різниця < 0.05 мл", abs(m["cavity"]["empty_volume_ml"] - m["cavity"]["core_volume_ml"]) < 0.05 and m["cavity"]["core_overlap_mm3"] < 0.5)
+    add(G, "I3", "Шпунт відділяє порожнину від усіх зовнішніх країв стику (шляху для силікону в обхід немає)",
+        f"суцільна лінія {m['parting']['seam_length_mm']:.0f} мм", "жодної ділянки «порожнина — назовні»", m["seal"]["sealed"])
+    op = m["open"]
+    add(G, "I4", "Права половина T06b знімається вбік, нічого не зачіпаючи", f"найбільший перетин {op['T06b_vs_core']['max_mm3']} мм³ на 60 мм ходу",
+        "< 0.5 мм³", max(op[k]["max_mm3"] for k in ("T06b_vs_core", "T06b_vs_T06a", "T06b_vs_T05")) < 0.5)
+    add(G, "I5", f"Сердечник виходить із T06a: угору на {m['parting']['core_lift_mm']:g} мм і вбік",
+        f"найбільший перетин {max(op['core_lift_vs_T06a']['max_mm3'], op['core_out_vs_T06a']['max_mm3'])} мм³",
+        "< 2 мм³ (поясок ≤ 0.1 мм біля обідка)", max(op[k]["max_mm3"] for k in ("core_lift_vs_T06a", "core_out_vs_T06a")) < 2.0,
+        note="одноцільну T06 замовнику довелося розрізати: дно глухе, під силікон не заходить повітря")
+    add(G, "I6", "Міст T05 лягає на обідок складеної форми", f"перетин {m['bridge']['T05_overlap_mm3']} мм³", "0 мм³", m["bridge"]["T05_overlap_mm3"] < 0.5)
     return out
 
 

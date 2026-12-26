@@ -18,7 +18,7 @@ PDF_FRAME = os.path.join(OUT, f"01_mold_frame_calc_{REV}.pdf")   # розбір�
 PDF_TESTS = os.path.join(OUT, f"02_virtual_casting_tests_{REV}.pdf")   # віртуальне лиття: перевірка файлів оснащення
 
 TOOL = ["T01_body_master", "T02a_body_frame_front", "T02b_body_frame_back", "T03_body_base_plate", "T04_finger_stiffener",
-        "T05_core_spine_bridge", "T06_core_mold", "T07_ref_cast_part_core_silicone", "T08_lid_master",
+        "T05_core_spine_bridge", "T06a_core_mold_left", "T06b_core_mold_right", "T07_ref_cast_part_core_silicone", "T08_lid_master",
         "T09a_lid_frame_front", "T09b_lid_frame_back", "T10_lid_base_plate",
         "T13_gauge_hole_go_7p90", "T14_gauge_stick_heets", "T17_stiffener_holder"]
 TOOL_REF = ["T15_ref_outer_silicone_mold_body", "T16_ref_silicone_mold_lid"]
@@ -27,7 +27,8 @@ PRODUCT = ["exports/step/00_STICKBOX_01_Monolith_assembly.step", "exports/step/0
 RENDERS = ["20_tooling_body_casting_section.png", "21_tooling_body_exploded.png", "22_tooling_lid_section.png",
            "01_hero_front_left.png", "07_exploded.png", "13_lid_oring.png", "26_lid_tab_back.png", "27_notch_tab_from_below.png",
            "28_mold_frame_open_pour.png", "29_mold_frame_section_x0.png",
-           "34_virtual_casting_sections.png", "35_cast_vs_design.png", "36_joint_details.png", "37_lid_casting.png"]
+           "34_virtual_casting_sections.png", "35_cast_vs_design.png", "36_joint_details.png", "37_lid_casting.png",
+           "40_core_mold_split_open.png", "41_core_mold_split_joint.png", "42_core_mold_split_steps.png"]
 
 CSS = """
 @page { size: A4; margin: 16mm 15mm 16mm 15mm; }

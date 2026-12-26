@@ -61,6 +61,24 @@ TONGUE_W, TONGUE_H = 2.0, 1.5   # шпунт на торці передньої 
 GROOVE_W, GROOVE_H = 2.5, 1.9   # паз на задній половині (зазор 0.25 на сторону)
 RIM_H, RIM_W, RIM_GAP = 3.0, 3.0, 0.3   # бортик плити заливки навколо каркаса
 
+# --- v3.8.1: T06 — розбірна форма сердечника (T06a ліва + T06b права) ---
+# Одноцільну T06 замовнику довелося розрізати, щоб вийняти силікон: ухил стінок лише 0.75°, дно глухе (повітря під
+# силікон не заходить — вакуум), а хребет усередині не дає чашці стиснутися. Тепер форма — дві половини, роз'єм —
+# вертикальна площина через середину виїмки 15 × 5 (x = recess_x): права половина знімається вбік без жодного
+# піднутрення (Г-колонка тримача, виїмка, стінки), а шпилька отвору Ø7.9 і кишеня NFC цілком у лівій — сердечник
+# піднімають над ними на CM_LIFT і відводять. Стик — суцільний шпунт (T06a) у паз (T06b) по всьому периметру
+# «П» (передня стінка → дно → задня стінка); боки 45°: друкується без підтримок і сам центрується, коли стягують болти.
+CM_FLOOR = 8.0                        # дно під найглибшим місцем порожнини (кишеня NFC); було 4
+CM_TG_B, CM_TG_H = 5.5, 2.0           # шпунт: ширина біля основи / висота (вершина 1.5)
+CM_TG_CLEAR, CM_TG_TIP = 0.15, 0.35   # зазор по боках паза (по нормалі) / під вершиною шпунта
+CM_LIP = 2.6                          # мінімум матеріалу між порожниною і пазом та від паза до зовнішньої грані
+CM_TG_R = 8.0                         # радіус осі шпунта в кутах дна
+CM_FL_T, CM_FL_EDGE = 7.0, 5.5        # фланець: товщина кожної половини / від осі болта до краю (болти M4 × 20)
+CM_BOLT_WALL = 6.5                    # від стінки до осі болта — місце під шайбу і ключ
+CM_DOWEL_D, CM_DOWEL_H = 4.2, 13.0    # гнізда під 2 знімні болти M4, що центрують міст T05 (замість надрукованих штифтів)
+CM_JACK = (12.0, 7.0, 1.2)            # прорізи під викрутку на фланцях: висота, глибина, на сторону від площини роз'єму
+CM_LIFT = 6.0                         # підйом сердечника перед вийманням з T06a: виступ NFC має пройти над шпилькою отвору (>5 мм)
+
 
 def _rrp(c, w, h, r, z0, ext):
     cx, cy = c
@@ -513,29 +531,128 @@ def core_silicone():
     return core.cut(core_spine_and_bridge()).clean()
 
 
-def core_mold():
-    """Жорстка друкована форма для відливання силіконової «чашки» сердечника (стінка 4 мм).
-    Розкрита догори (у координатах виробу — донизу); центрування мосту 2 штифтами Ø4."""
+_CM_CACHE = {}
+
+
+def core_mold_spec():
+    """Розміри розбірної T06 (масштабовані координати виробу; відкрита сторона форми — z = zr, дно — z = zf)."""
+    if "sp" in _CM_CACHE:
+        return _CM_CACHE["sp"]
     xc = d["cav_xc"] * K
     co = S(core_outer())
     bb = co.BoundingBox()
     wall = 4.0
     z_open = ((d["zb"] if v(p.FULL_LID_ON) else 0.0) - GA) * K
-    zb1 = z_open - BRIDGE_RAISE
+    zr = z_open - BRIDGE_RAISE                       # обідок: на ньому лежить міст T05
     neck_w = d["reb"] * K + 8
-    pins_x = [q[0] for q in core_pins()]
+    pins = core_pins()
+    pins_x = [q[0] for q in pins]
     x0 = min(xc - CORE_PIN_X - 5, bb.xmin - wall, min(pins_x) - 6)
     x1 = max(xc + CORE_PIN_X + 5, bb.xmax + wall, max(pins_x) + 6)
     y0 = min(-neck_w / 2 - 6, bb.ymin - wall)
     y1 = max(neck_w / 2 + 6, bb.ymax + wall)
-    outer = P.prism_rrect(x1 - x0, y1 - y0, 10, zb1, bb.zmax + wall, cx=(x0 + x1) / 2, cy=(y0 + y1) / 2)
-    m = outer.cut(co)
-    # штифти центрування мосту (вгору від обідка)
-    for sgn in (-1, 1):
-        pass
-    for (px_, py_) in core_pins():
-        m = m.fuse(cyl(2.0 - 0.1, zb1 - 5, zb1 + 0.01, px_, py_))
+    xs = (d["recess_x"] if v(p.RECESS_SIDE) > 0 else 0.0) * K        # площина роз'єму
+    sec = co.intersect(box(xs - 0.01, xs + 0.01, -300, 300, -300, 300)).BoundingBox()   # порожнина в площині роз'єму
+    hb = CM_TG_B / 2
+    yf, yb, zc = sec.ymin - CM_LIP - hb, sec.ymax + CM_LIP + hb, sec.zmax + CM_LIP + hb   # вісь шпунта
+    zf = max(bb.zmax + CM_FLOOR, zc + hb + CM_LIP)
+    r_out = BOLT_HOLE / 2 + 1.8                      # від краю шпунта до осі болта
+    ybf = min(y0 - CM_BOLT_WALL, yf - hb - r_out)
+    ybb = max(y1 + CM_BOLT_WALL, yb + hb + r_out)
+    bolts_z = (zr + 10.0, (zr + zf) / 2, zf - 9.0)
+    sp = dict(core=co, zr=zr, zf=zf, x0=x0, x1=x1, y0=y0, y1=y1, xs=xs, yf=yf, yb=yb, zc=zc,
+              fl=((ybf - CM_FL_EDGE, y0 + 1.0), (y1 - 1.0, ybb + CM_FL_EDGE)), bolts_y=(ybf, ybb), bolts_z=bolts_z, pins=pins)
+    _CM_CACHE["sp"] = sp
+    return sp
+
+
+def _cm_band(sp, w0, w1, x0, x1):
+    """Смуга «П» навколо порожнини в площині роз'єму: півширина w0 на x0 → w1 на x1 (боки під 45°, кути — дуги)."""
+    R = CM_TG_R
+    zt = sp["zr"] - 5.0                              # вихід за обідок (зайве зрізає половина)
+    yf, yb, zc = sp["yf"], sp["yb"], sp["zc"]
+    q = math.sqrt(0.5)
+
+    def wire(w, x):
+        V = lambda y, z: Vector(x, y, z)
+        L = lambda a_, b_: cq.Edge.makeLine(V(*a_), V(*b_))
+        A = lambda a_, m_, b_: cq.Edge.makeThreePointArc(V(*a_), V(*m_), V(*b_))
+        ro, ri, zq = R + w, R - w, zc - R
+        return cq.Wire.assembleEdges([
+            L((yf - w, zt), (yf - w, zq)),
+            A((yf - w, zq), (yf + R - ro * q, zq + ro * q), (yf + R, zc + w)),
+            L((yf + R, zc + w), (yb - R, zc + w)),
+            A((yb - R, zc + w), (yb - R + ro * q, zq + ro * q), (yb + w, zq)),
+            L((yb + w, zq), (yb + w, zt)),
+            L((yb + w, zt), (yb - w, zt)),
+            L((yb - w, zt), (yb - w, zq)),
+            A((yb - w, zq), (yb - R + ri * q, zq + ri * q), (yb - R, zc - w)),
+            L((yb - R, zc - w), (yf + R, zc - w)),
+            A((yf + R, zc - w), (yf + R - ri * q, zq + ri * q), (yf + w, zq)),
+            L((yf + w, zq), (yf + w, zt)),
+            L((yf + w, zt), (yf - w, zt)),
+        ])
+
+    return cq.Solid.makeLoft([wire(w0, x0), wire(w1, x1)], True)
+
+
+def core_mold_tongue():
+    """Шпунт T06a (виступає з площини роз'єму вправо на CM_TG_H; основа заглиблена в половину на 0.5)."""
+    sp = core_mold_spec()
+    hb, e = CM_TG_B / 2, 0.5
+    t = _cm_band(sp, hb + e, hb - CM_TG_H, sp["xs"] - e, sp["xs"] + CM_TG_H)
+    return t.intersect(box(-300, 300, -300, 300, sp["zr"], sp["zf"]))
+
+
+def core_mold_groove():
+    """Паз T06b: той самий контур, ширший на CM_TG_CLEAR по нормалі до боків і глибший на CM_TG_TIP."""
+    sp = core_mold_spec()
+    w, h, e = CM_TG_B / 2 + CM_TG_CLEAR * math.sqrt(2), CM_TG_H + CM_TG_TIP, 0.5
+    return _cm_band(sp, w + e, w - h, sp["xs"] - e, sp["xs"] + h)
+
+
+def _core_mold_whole():
+    """T06 цілою (до розрізання): блок з порожниною сердечника, фланці роз'єму, отвори під болти й знімні штифти."""
+    sp = core_mold_spec()
+    zr, zf, xs = sp["zr"], sp["zf"], sp["xs"]
+    m = P.prism_rrect(sp["x1"] - sp["x0"], sp["y1"] - sp["y0"], 10, zr, zf, cx=(sp["x0"] + sp["x1"]) / 2, cy=(sp["y0"] + sp["y1"]) / 2)
+    for (ya, yb_) in sp["fl"]:
+        f = box(xs - CM_FL_T, xs + CM_FL_T, ya, yb_, zr, zf)
+        yo = ya if ya < 0 else yb_                      # зовнішнє вертикальне ребро фланця — заокруглене
+        f = f.fillet(2.5, [e for e in f.Edges() if e.geomType() == "LINE" and abs(e.startPoint().y - yo) < 1e-6
+                           and abs(e.endPoint().y - yo) < 1e-6 and abs(e.startPoint().x - e.endPoint().x) < 1e-6])
+        m = m.fuse(f)
+    m = m.cut(sp["core"])
+    for y in sp["bolts_y"]:
+        for z in sp["bolts_z"]:
+            m = m.cut(cq.Solid.makeCylinder(BOLT_HOLE / 2, 2 * CM_FL_T + 2, Vector(xs - CM_FL_T - 1, y, z), Vector(1, 0, 0)))
+    for (px_, py_) in sp["pins"]:                       # знімні штифти мосту — болти M4 × 16…20 крізь отвори Ø4.3 T05
+        m = m.cut(cyl(CM_DOWEL_D / 2, zr - 1, zr + CM_DOWEL_H, px_, py_))
+        m = m.cut(cq.Solid.makeCone(CM_DOWEL_D / 2 + 1.6, CM_DOWEL_D / 2, 1.6, Vector(px_, py_, zr - 0.6)))
+    jh, jd, jt = CM_JACK
+    z = sp["bolts_z"]
+    for zj in ((z[0] + z[1]) / 2, (z[1] + z[2]) / 2):   # прорізи під плоску викрутку, щоб розсунути половини
+        for (ya, yb_) in sp["fl"]:
+            yj0, yj1 = (ya - 1, ya + jd) if ya < 0 else (yb_ - jd, yb_ + 1)
+            m = m.cut(box(xs - jt, xs + jt, yj0, yj1, zj - jh / 2, zj + jh / 2))
     return m.clean()
+
+
+def core_mold_halves():
+    """(T06a — ліва, зі шпунтом; T06b — права, з пазом). Відкрита сторона — донизу в координатах виробу."""
+    if "halves" not in _CM_CACHE:
+        xs = core_mold_spec()["xs"]
+        whole = _core_mold_whole()
+        big = 600
+        left = whole.intersect(box(-big, xs, -big, big, -big, big)).fuse(core_mold_tongue()).clean()
+        right = whole.intersect(box(xs, big, -big, big, -big, big)).cut(core_mold_groove()).clean()
+        _CM_CACHE["halves"] = (left, right)
+    return _CM_CACHE["halves"]
+
+
+def core_mold():
+    """T06 складеною (обидві половини разом) — для візуалізації; друкуються окремо: T06a, T06b."""
+    return cq.Compound.makeCompound(list(core_mold_halves()))
 
 
 # ==========================================================================
@@ -663,7 +780,8 @@ def all_tooling():
         "stiffener_holder": stiffener_holder(),
         "core_silicone": core_silicone(),
         "core_spine_bridge": core_spine_and_bridge(),
-        "core_mold": core_mold(),
+        "core_mold_left": core_mold_halves()[0],
+        "core_mold_right": core_mold_halves()[1],
         "lid_master": lid_master(),
         "lid_frame_front": frame_halves("lid")[0],
         "lid_frame_back": frame_halves("lid")[1],
