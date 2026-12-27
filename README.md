@@ -49,7 +49,7 @@ cad/                      параметрична модель (Python, CadQuer
   stickbox/analysis.py    перевірки: маси, перетини, зазори, товщини, ухили, піднутрення, прохідність стіка, стійкість
   stickbox/capacity_sim.py  фізична симуляція місткості (MuJoCo)
   stickbox/casting_check.py віртуальне лиття: бетон між файлами оснащення → порівняння з проєктом, проміри, посадки, виймання, повітря
-  stickbox/core_mold_check.py  розбірна форма сердечника T06a + T06b: посадка, стик, розкриття  ·  make_core_mold_figs.py  рисунки 40–42
+  stickbox/core_mold_check.py  розбірна форма сердечника T06a + T06b: посадка, стик, розкриття  ·  make_core_mold_figs.py  рисунки 40–45
   run_tests.py            повний набір перевірок (PASS / WARN / FAIL) → reports/test_results.json, docs/15
   build_all.py            експорт усього пакета  ·  make_drawings.py  креслення  ·  make_reports.py  протокол
   cost.py                 калькулятор собівартості  ·  render/  рендер-конвеєр (three.js + Chromium)

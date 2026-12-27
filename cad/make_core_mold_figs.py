@@ -1,6 +1,7 @@
 """Рисунки розбірної форми сердечника T06a + T06b (v3.8.1): розкрита форма, стик у розрізі, порядок розкриття.
 
-Запуск: cd cad && /opt/cadenv/bin/python make_core_mold_figs.py [--prep]     (--prep — лише GLB і список кадрів)
+Запуск: cd cad && /opt/cadenv/bin/python make_core_mold_figs.py [--prep | --parts]
+  --prep — лише GLB і список кадрів; --parts — окремі зображення T05, T06b, T06a (renders/43–45)
 Результат: renders/40_core_mold_split_open.png, 41_core_mold_split_joint.png, 42_core_mold_split_steps.png"""
 import json
 import math
@@ -231,6 +232,57 @@ def sheet(items, cols, path, title, tile):
     out.save(path)
 
 
+# окремі зображення трьох деталей (як вони стоять у складеній формі): файл STL, ракурс у системі STL, колір
+PARTS = [("43_part_T05_core_spine_bridge.png", "T05_core_spine_bridge", True, (0.62, 0.30, -0.80), "#a06a36"),
+         ("44_part_T06b_core_mold_right.png", "T06b_core_mold_right", False, (-0.80, 0.62, -0.62), "#a9b2ba"),
+         ("45_part_T06a_core_mold_left.png", "T06a_core_mold_left", False, (0.80, 0.62, -0.62), "#98a3ac")]
+
+
+def fit_view(V, view, aspect, fov=26.0, fill=0.86):
+    """Камера з напряму view, у якій контур деталі стоїть рівно по центру й займає fill кадру. Повертає (cam, «праворуч»)."""
+    import numpy as np
+    n = np.array(view, float) / np.linalg.norm(view)
+    right = np.cross([0.0, 1.0, 0.0], n)
+    right /= np.linalg.norm(right)
+    up = np.cross(n, right)
+    t, dist = (V.min(0) + V.max(0)) / 2, 600.0
+    th = math.tan(math.radians(fov / 2))
+    for _ in range(12):
+        d = V - (t + n * dist)
+        z = -(d @ n)
+        x, y = (d @ right) / (z * th * aspect), (d @ up) / (z * th)
+        cx, cy = (x.min() + x.max()) / 2, (y.min() + y.max()) / 2
+        t = t + right * cx * dist * th * aspect + up * cy * dist * th
+        dist *= max(x.max() - x.min(), y.max() - y.min()) / 2 / fill
+    return dict(pos=np.round(t + n * dist, 2).tolist(), target=np.round(t, 2).tolist(), fov=fov), right
+
+
+def parts():
+    """Кожна деталь — окремим кадром, прямо з файлів для друку (T05 перевернуто мостом догори, як на формі)."""
+    import numpy as np
+    import trimesh
+    os.makedirs(TMP, exist_ok=True)
+    shots = []
+    for out, stem, over, view, color in PARTS:
+        m = trimesh.load(os.path.join(HERE, "..", "tooling", "stl", stem + ".stl"), force="mesh")
+        V = m.vertices * ((1, -1, -1) if over else (1, 1, 1))           # поворот на 180° навколо X — без дзеркала
+        V = V - [(V[:, 0].min() + V[:, 0].max()) / 2, (V[:, 1].min() + V[:, 1].max()) / 2, V[:, 2].min()]
+        q = trimesh.Trimesh(np.c_[V[:, 0], V[:, 2], -V[:, 1]], m.faces, process=False)      # Z угору → Y угору
+        q.merge_vertices()
+        sc = trimesh.Scene()
+        sc.add_geometry(trimesh.graph.smooth_shade(q, angle=np.radians(30), facet_minarea=None), node_name="part", geom_name="part")
+        glb = stem + ".glb"
+        sc.export(os.path.join(TMP, glb))
+        cam, right = fit_view(q.vertices, view, 4 / 3, fill=0.78 if over else 0.86)
+        env, key = (0.42, 1.9) if over else (0.80, 1.35)      # плита T05 майже горизонтальна — менше відблиску оточення
+        shots.append(dict(glb=glb, out=out, w=2000, h=1500, nodes={"part": {"material": "stl"}}, stlColor=color, bg="#f3f1ed",
+                          exposure=0.80, envIntensity=env, keyIntensity=key, fillIntensity=0.35, shadowOpacity=0.12, groundY=-0.2,
+                          cam=cam, keyPos=np.round(np.array(cam["pos"]) * 0.8 - right * 190 + [0, 210, 0], 1).tolist()))
+    with open(os.path.join(TMP, "parts.json"), "w") as f:
+        json.dump(shots, f, indent=1)
+    subprocess.run(["node", os.path.join(HERE, "render", "render.js"), os.path.join(TMP, "parts.json"), REN], check=True)
+
+
 STEPS = ["1. Форма складена: 6 болтів M4 × 20, міст T05\nна обідку, 2 болти M4 × 16 — знімні штифти",
          "2. Силікон застиг: вийняти 2 штифти й 6 болтів,\nзняти праву половину T06b вбік",
          f"3. Підняти сердечник за міст T05 на {M.CM_LIFT:g} мм —\nвін сходить зі шпильки отвору й кишені NFC",
@@ -238,6 +290,8 @@ STEPS = ["1. Форма складена: 6 болтів M4 × 20, міст T05\
 
 
 def main():
+    if "--parts" in sys.argv:
+        return parts()
     shots = prep()
     if "--prep" in sys.argv:
         return
