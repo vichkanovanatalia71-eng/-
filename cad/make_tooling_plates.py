@@ -6,6 +6,7 @@
 """
 import json
 import os
+import sys
 
 import numpy as np
 import trimesh
@@ -93,8 +94,30 @@ def build(code, slug, title, items, material, bed=BED):
     return info
 
 
+def core_set(bed=BED, gap=8.0):
+    """Один STL: T05, T06a, T06b — три окремі тіла в положенні для друку, разом на столі 256 × 256.
+    T05 і T06a поруч, T06b повернуто на 90° за T05. Вільний кут столу — передній лівий (там у Bambu X1 / P1 зона очищення сопла)."""
+    t05, a, b_ = load("T05_core_spine_bridge", 0), load("T06a_core_mold_left", 0), load("T06b_core_mold_right", 90)
+    a.apply_translation([t05.extents[0] + gap, 0, 0])
+    b_.apply_translation([0, t05.extents[1] + gap, 0])
+    parts = [t05, a, b_]
+    lo = np.min([m.bounds[0] for m in parts], axis=0)
+    hi = np.max([m.bounds[1] for m in parts], axis=0)
+    turn = trimesh.transformations.rotation_matrix(np.pi, [0, 0, 1], [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, 0])
+    for m in parts:
+        m.apply_transform(turn)                                       # вільний кут — наперед ліворуч
+        m.apply_translation([(bed - hi[0] - lo[0]) / 2, (bed - hi[1] - lo[1]) / 2, 0])
+    path = os.path.join(OUT, f"STICKBOX_01_{REV}_core_set_T05_T06a_T06b.stl")
+    trimesh.util.concatenate(parts).export(path)
+    return path, parts, hi - lo
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
+    path, _, size = core_set()
+    print(f"{os.path.basename(path)}: T05 + T06a + T06b в одному STL, розкладка {size[0]:.1f} × {size[1]:.1f} мм, висота {size[2]:.1f} мм")
+    if "--core-set" in sys.argv:                                      # лише цей файл
+        return
     res = [build(*p) for p in PLATES] + [build(*p) for p in RESIN]
     for r in res:
         print(f"{r['file']}: {r['objects_in_file']} об'єкти, розкладка {r['layout_mm'][0]} × {r['layout_mm'][1]} мм, "
@@ -121,7 +144,10 @@ def write_readme(res):
     for r in res:
         if r["material"].startswith("смола"):
             L.append(f"| `{r['file']}` | {r['title']} | {r['layout_mm'][0]} × {r['layout_mm'][1]} | {r['max_height_mm']} |")
-    L += ["", "Майстри й форма сердечника формують поверхні виробу — їх друкують смолою і шліфують до гладкості. Стіл смоляних "
+    L += ["", f"**`STICKBOX_01_{REV}_core_set_T05_T06a_T06b.stl` — увесь комплект сердечника одним STL:** хребет із мостом T05 і обидві "
+          "половини форми T06a + T06b. Три окремі тіла вже повернуті для друку й розкладені на столі 256 × 256 (245.7 × 213.6, висота "
+          "101.7 мм, проміжки ≥ 8 мм). Для PETG; у слайсері їх можна розділити командою Split to objects.",
+          "", "Майстри й форма сердечника формують поверхні виробу — їх друкують смолою і шліфують до гладкості. Стіл смоляних "
           "принтерів менший за 256 мм, тож у слайсері смоли деталі R1 розставляють за розміром свого столу (або друкують окремо: "
           "`../stl/`). Орієнтацію й підтримки для смоли задає слайсер смоли.", "",
           "**R2 — форма сердечника T06a + T06b (розбірна, v3.8.1).** Можна друкувати і смолою, і PETG на цьому ж столі: половини стоять "
